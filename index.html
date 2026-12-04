@@ -1,0 +1,1959 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fest Casino Night — Syntax &amp; Stakes 2.0</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', ui-sans-serif, system-ui, sans-serif; background: #09090b; color: #f5f0e1; }
+    .felt-bg { background: radial-gradient(circle at top, #1b0c0e 0%, #09090b 65%); }
+    .card-tile { background: #f5f0e1; color: #111; border-radius: 0.6rem; box-shadow: 0 4px 14px rgba(0,0,0,0.45); }
+    .card-red { color: #dc2626; }
+    @keyframes spinPulse { 0% { transform: scale(1) rotate(0deg); } 50% { transform: scale(1.08) rotate(180deg); } 100% { transform: scale(1) rotate(360deg); } }
+    .wheel-spin { animation: spinPulse 0.7s ease-in-out; }
+    @keyframes popIn { 0% { opacity: 0; transform: translateY(6px) scale(0.96); } 100% { opacity: 1; transform: translateY(0) scale(1); } }
+    .pop-in { animation: popIn 0.25s ease-out; }
+
+    /* Drop 1 & 2: 3D Mascot ("Chippy the Pit Boss") & Runaway Button */
+    .mascot-stage { perspective: 750px; width: 78px; height: 78px; }
+    .mascot-3d {
+      width: 100%; height: 100%; position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      animation: mascotFloat 3.2s ease-in-out infinite;
+    }
+    .mascot-face {
+      position: absolute; inset: 0; border-radius: 9999px;
+      backface-visibility: hidden;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 12px 26px rgba(0,0,0,0.65), inset 0 3px 6px rgba(255,255,255,0.35), inset 0 -6px 12px rgba(0,0,0,0.45);
+      border: 4px dashed rgba(245, 240, 225, 0.85);
+    }
+    .mascot-back {
+      transform: rotateY(180deg);
+      background: radial-gradient(circle at 30% 30%, #f59e0b, #991b1b);
+    }
+    .mascot-depth { transform: translateZ(14px); }
+    .mood-happy .mascot-front { background: radial-gradient(circle at 30% 25%, #ef4444, #991b1b 70%, #450a0a); }
+    .mood-bored .mascot-front { background: radial-gradient(circle at 30% 25%, #6366f1, #312e81 70%, #1e1b4b); }
+    .mood-missed .mascot-front { background: radial-gradient(circle at 30% 25%, #f43f5e, #be123c 70%, #881337); }
+    .mood-annoyed .mascot-front { background: radial-gradient(circle at 30% 25%, #f97316, #b91c1c 65%, #450a0a); }
+    @keyframes mascotFloat {
+      0%, 100% { transform: rotateY(-12deg) rotateX(6deg) translateY(0px); }
+      50% { transform: rotateY(14deg) rotateX(-5deg) translateY(-6px); }
+    }
+    @keyframes moodSpinBounce {
+      0% { transform: rotateY(0deg) scale(1); }
+      45% { transform: rotateY(360deg) scale(1.22) translateY(-10px); }
+      75% { transform: rotateY(375deg) scale(0.95) translateY(2px); }
+      100% { transform: rotateY(360deg) scale(1) translateY(0); }
+    }
+    @keyframes annoyedShake {
+      0%, 100% { transform: rotateY(0deg) translateX(0); }
+      20% { transform: rotateY(-22deg) translateX(-5px); }
+      40% { transform: rotateY(22deg) translateX(5px); }
+      60% { transform: rotateY(-18deg) translateX(-4px); }
+      80% { transform: rotateY(18deg) translateX(4px); }
+    }
+    .anim-spin { animation: moodSpinBounce 0.75s cubic-bezier(0.34, 1.56, 0.64, 1) !important; }
+    .anim-shake { animation: annoyedShake 0.45s ease-in-out !important; }
+    .speech-bubble {
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+    .speech-hidden { opacity: 0; transform: translateY(8px) scale(0.94); pointer-events: none; }
+    .speech-visible { opacity: 1; transform: translateY(0) scale(1); }
+    .runaway-btn { transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1); position: relative; z-index: 25; }
+    /* Drop 3: Interview Showdown animations & Rival 3D */
+    @keyframes meterShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+    .meter-hit { animation: meterShake 0.42s ease-in-out; box-shadow: 0 0 18px rgba(239, 68, 68, 0.85); }
+    .rival-stage { perspective: 750px; width: 88px; height: 88px; }
+    .rival-3d {
+      width: 100%; height: 100%; border-radius: 1rem;
+      background: radial-gradient(circle at 30% 25%, #38bdf8, #0369a1 70%, #0f172a);
+      border: 3px solid #7dd3fc;
+      box-shadow: 0 12px 26px rgba(14,165,233,0.4), inset 0 3px 8px rgba(255,255,255,0.3);
+      display: flex; align-items: center; justify-content: center;
+      transform-style: preserve-3d;
+      animation: mascotFloat 3.5s ease-in-out infinite reverse;
+    }
+    .ceo-crown { position: absolute; top: -18px; left: 50%; transform: translateX(-50%) translateZ(20px); font-size: 22px; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.8)); }
+
+  </style>
+</head>
+<body class="min-h-screen flex flex-col felt-bg selection:bg-red-600 selection:text-white">
+  <!-- Persistent Navbar -->
+  <header class="sticky top-0 z-30 border-b-2 border-red-700 bg-black/95 backdrop-blur">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <button id="nav-brand" class="text-lg sm:text-xl font-black tracking-wide text-[#f5f0e1] flex items-center gap-2">
+        <img id="casino-crest-img" alt="Fest Casino Crest" class="w-7 h-7 rounded-full border border-red-500/80 shadow" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23991b1b' stroke='%23f5f0e1' stroke-width='4' stroke-dasharray='8 5'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-size='30' fill='%23f5f0e1'%3E%E2%99%A0%3C/text%3E%3C/svg%3E" />
+        <span>FEST <span class="text-red-500">CASINO</span></span>
+      </button>
+      <nav class="flex flex-wrap items-center gap-2 sm:gap-4 text-sm font-bold">
+        <button data-nav="games" class="nav-link hidden px-2.5 py-1 rounded hover:text-red-400">Games</button>
+        <button data-nav="tables" class="nav-link hidden px-2.5 py-1 rounded hover:text-red-400">Tables</button>
+        <button data-nav="leaderboard" class="px-2.5 py-1 rounded hover:text-red-400">🏆 Leaderboard</button>
+        <button data-nav="interview" class="px-2.5 py-1 rounded bg-sky-950/80 border border-sky-500/70 text-sky-200 hover:bg-sky-900">💼 Interview</button>
+        <button id="mute-btn" class="px-2 py-1 rounded border border-zinc-700 text-xs hover:border-red-500" title="Toggle Sound">🔊 Sound</button>
+        <div id="nav-user" class="hidden items-center gap-2">
+          <span id="nav-chips" class="rounded-full bg-red-950 border border-red-600 px-3 py-1 text-xs sm:text-sm font-black text-[#f5f0e1]">🪙 1,000</span>
+          <span id="nav-name" class="hidden md:inline text-xs text-zinc-400"></span>
+          <button id="logout-btn" class="px-2.5 py-1 rounded border border-zinc-700 text-xs hover:border-red-500">Logout</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Toast Container -->
+  <div id="toast-box" class="fixed bottom-16 right-4 z-50 space-y-2 max-w-sm"></div>
+
+  <!-- Main App View -->
+  <main id="app-root" class="flex-1 max-w-6xl w-full mx-auto px-4 py-6"></main>
+
+  <!-- Drop 1 & 2: 3D Mascot Commentator Dock -->
+  <aside id="mascot-dock" class="fixed bottom-14 left-3 sm:left-5 z-40 flex items-end gap-3 max-w-[92vw] sm:max-w-md pointer-events-none">
+    <div class="flex flex-col items-center gap-1 pointer-events-auto">
+      <div id="mascot-stage" class="mascot-stage mood-happy cursor-pointer" title="Chippy the Pit Boss">
+        <div id="mascot-3d" class="mascot-3d">
+          <div class="mascot-face mascot-front">
+            <span id="mascot-ceo-crown" class="ceo-crown hidden">👑</span>
+            <img id="mascot-avatar-img" alt="Chippy 3D Avatar" class="w-14 h-14 mascot-depth select-none" src="" />
+          </div>
+          <div class="mascot-face mascot-back">
+            <span class="text-2xl font-black text-[#f5f0e1] mascot-depth">♠️</span>
+          </div>
+        </div>
+      </div>
+      <div class="flex items-center gap-1.5 rounded-full bg-black/90 border border-red-700/80 px-2.5 py-0.5 shadow-lg">
+        <span class="text-[11px] font-black text-[#f5f0e1]">Chippy</span>
+        <span id="mascot-mood-badge" class="text-[10px] font-extrabold uppercase px-1.5 py-0.2 rounded bg-emerald-950 text-emerald-300 border border-emerald-700">HAPPY</span>
+      </div>
+      <span id="mascot-eotm-badge" class="hidden text-[9px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-500/20 border border-amber-400 text-amber-300 shadow">🏅 Employee of the Month</span>
+    </div>
+    <div id="mascot-bubble" class="speech-bubble speech-hidden pointer-events-auto relative rounded-2xl rounded-bl-sm border border-red-600/80 bg-zinc-950/95 px-3.5 py-2.5 shadow-2xl max-w-[230px] sm:max-w-[280px]">
+      <p id="mascot-text" class="text-xs sm:text-sm font-bold text-[#f5f0e1] leading-snug"></p>
+    </div>
+  </aside>
+
+  <!-- Mandatory Play-Money Footer -->
+  <footer class="border-t border-red-900/60 bg-black/90 py-3 px-4">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+      <div class="flex-1 text-center font-semibold text-[#f5f0e1]">
+        ♠️ Play money only. Chips have no cash value. ♦️
+      </div>
+      <button id="reset-demo-btn" class="text-xs text-zinc-500 hover:text-red-400 underline">Reset Demo Data</button>
+    </div>
+  </footer>
+
+<script>
+// ==================== CENTRAL CONFIG (One-file twist layer) ====================
+const CONFIG = {
+  STARTING_CHIPS: 1000,
+  LEADERBOARD_SIZE: 10,
+  POLL_MS: 3000,
+  PLAY_MONEY_NOTICE: 'Play money only. Chips have no cash value.',
+  rival: {
+    name: 'BoreBet Corp',
+    tagline: 'Enterprise-Grade Fun Elimination™',
+    primary: '#0284c7',
+    accent: '#38bdf8',
+    mascotName: 'Sir Ledger',
+    mascotTitle: 'VP of No-Fun Compliance',
+  },
+  games: [
+    {
+      key: 'roulette',
+      name: 'Roulette',
+      icon: '🎡',
+      rules: 'Bet on Red/Black or Odd/Even for 1:1 payouts, or pick any single number 0–36 for a massive 35:1 payout. The wheel spins cleanly and settles chips immediately.',
+      maxSeats: 6,
+      minBet: 25,
+      enabled: true,
+    },
+    {
+      key: 'baccarat',
+      name: 'Baccarat',
+      icon: '🃏',
+      rules: 'Wager on Player (1:1), Banker (0.95:1), or Tie (8:1). Two-card hands follow standard third-card draw rules and the total closest to 9 wins.',
+      maxSeats: 5,
+      minBet: 50,
+      enabled: true,
+    },
+    {
+      key: 'blackjack',
+      name: 'Blackjack',
+      icon: '♠️',
+      rules: 'Beat the dealer without going over 21 by choosing Hit or Stand. Dealer stands on 17, and a natural 2-card Blackjack pays 3:2.',
+      maxSeats: 5,
+      minBet: 50,
+      enabled: true,
+    },
+    {
+      key: 'craps',
+      name: 'Craps',
+      icon: '🎲',
+      rules: 'Place a Pass Line bet on the come-out roll: 7 or 11 wins, 2/3/12 loses. Any other total sets the Point—hit it again before a 7 to win 1:1.',
+      maxSeats: 6,
+      minBet: 25,
+      enabled: true,
+    },
+    {
+      key: 'poker',
+      name: 'Poker',
+      icon: '♦️',
+      rules: 'Five-card showdown against seated tablemates once at least 2 players are at the table. Highest standard 5-card poker hand wins the pot.',
+      maxSeats: 6,
+      minBet: 50,
+      enabled: true,
+    },
+  ],
+};
+
+// ==================== AUDIO ENGINE (Web Audio API) ====================
+const AudioFX = (() => {
+  let ctx = null;
+  let muted = false;
+  function init() {
+    if (!ctx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) ctx = new AC();
+    }
+    if (ctx && ctx.state === 'suspended') ctx.resume();
+  }
+  function tone(freq, dur = 0.1, type = 'sine', vol = 0.08) {
+    if (muted) return;
+    try {
+      init();
+      if (!ctx) return;
+      const o = ctx.createOscillator();
+      const g = ctx.createGain();
+      o.type = type;
+      o.frequency.value = freq;
+      g.gain.setValueAtTime(vol, ctx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
+      o.connect(g); g.connect(ctx.destination);
+      o.start(); o.stop(ctx.currentTime + dur);
+    } catch (_) {}
+  }
+  return {
+    toggleMute() { muted = !muted; return muted; },
+    isMuted() { return muted; },
+    chip() { tone(920, 0.06, 'triangle', 0.07); setTimeout(() => tone(1280, 0.05, 'triangle', 0.05), 40); },
+    deal() { tone(320, 0.05, 'square', 0.03); },
+    win() { [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => tone(f, 0.16, 'triangle', 0.08), i * 75)); },
+    lose() { tone(240, 0.16, 'sawtooth', 0.06); setTimeout(() => tone(175, 0.22, 'sawtooth', 0.06), 110); },
+  };
+})();
+
+// ==================== IN-MEMORY + LOCALSTORAGE DB ====================
+const STORAGE_KEY = 'fest_casino_night_v1';
+const RED_NUMS = new Set([1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36]);
+
+function createSeedDB() {
+  const now = Date.now();
+  const players = [
+    { id: 'p1', name: 'Aarav Shah', email: 'aarav@fest.edu', pin: '1111', chips: 2450, role: 'player', preferred_game: 'roulette', created_at: now - 480000 },
+    { id: 'p2', name: 'Diya Nair', email: 'diya@fest.edu', pin: '2222', chips: 1900, role: 'player', preferred_game: 'blackjack', created_at: now - 420000 },
+    { id: 'p3', name: 'Kabir Rao', email: 'kabir@fest.edu', pin: '3333', chips: 1650, role: 'player', preferred_game: 'baccarat', created_at: now - 360000 },
+    { id: 'p4', name: 'Meera Iyer', email: 'meera@fest.edu', pin: '4444', chips: 1650, role: 'player', preferred_game: 'craps', created_at: now - 300000 },
+    { id: 'p5', name: 'Rohan Verma', email: 'rohan@fest.edu', pin: '5555', chips: 1300, role: 'player', preferred_game: 'roulette', created_at: now - 240000 },
+    { id: 'p6', name: 'Ananya Das', email: 'ananya@fest.edu', pin: '6666', chips: 1000, role: 'player', preferred_game: 'blackjack', created_at: now - 180000 },
+    { id: 'p7', name: 'Vikram Jain', email: 'vikram@fest.edu', pin: '7777', chips: 850, role: 'player', preferred_game: 'poker', created_at: now - 120000 },
+    { id: 'p8', name: 'Sana Khan', email: 'sana@fest.edu', pin: '8888', chips: 600, role: 'player', preferred_game: 'baccarat', created_at: now - 60000 },
+  ];
+  const game_tables = [
+    { id: 't1', game_key: 'roulette', name: 'Roulette Wheel 1', min_bet: 25, max_seats: 6 },
+    { id: 't2', game_key: 'roulette', name: 'Roulette Wheel 2', min_bet: 50, max_seats: 6 },
+    { id: 't3', game_key: 'baccarat', name: 'Baccarat Salon 1', min_bet: 50, max_seats: 5 },
+    { id: 't4', game_key: 'baccarat', name: 'Baccarat Salon 2', min_bet: 100, max_seats: 5 },
+    { id: 't5', game_key: 'blackjack', name: 'Blackjack Table A', min_bet: 50, max_seats: 5 },
+    { id: 't6', game_key: 'blackjack', name: 'Blackjack VIP B', min_bet: 100, max_seats: 4 },
+    { id: 't7', game_key: 'craps', name: 'Craps Alley 1', min_bet: 25, max_seats: 6 },
+    { id: 't8', game_key: 'craps', name: 'Craps Alley 2', min_bet: 50, max_seats: 6 },
+    { id: 't9', game_key: 'poker', name: 'Poker Pit 1', min_bet: 50, max_seats: 6 },
+    { id: 't10', game_key: 'poker', name: 'Poker High Rollers', min_bet: 100, max_seats: 6 },
+  ];
+  const seats = [
+    { id: 's1', table_id: 't1', player_id: 'p1', joined_at: now - 100000 },
+    { id: 's2', table_id: 't3', player_id: 'p3', joined_at: now - 90000 },
+    { id: 's3', table_id: 't5', player_id: 'p2', joined_at: now - 80000 },
+    { id: 's4', table_id: 't9', player_id: 'p7', joined_at: now - 70000 },
+  ];
+  const chip_transactions = players.map((p) => ({
+    id: 'tx_' + p.id, player_id: p.id, delta: p.chips, reason: 'seed_balance', idempotency_key: 'seed:' + p.id, created_at: p.created_at,
+  }));
+  return { players, game_tables, seats, chip_transactions, currentPlayerId: null };
+}
+
+let DB = (() => {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) return JSON.parse(raw);
+  } catch (_) {}
+  return createSeedDB();
+})();
+
+function saveDB() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(DB)); } catch (_) {}
+}
+
+// ==================== SERVICE LAYER ====================
+const CasinoService = {
+  getGameConfig(key) { return CONFIG.games.find((g) => g.key === key); },
+
+  adjustChips(playerId, delta, reason, idempotencyKey = null) {
+    if (!Number.isInteger(delta)) throw new Error('Chip delta must be an integer');
+    if (idempotencyKey && DB.chip_transactions.some((tx) => tx.idempotency_key === idempotencyKey)) {
+      return DB.players.find((p) => p.id === playerId)?.chips ?? 0;
+    }
+    const player = DB.players.find((p) => p.id === playerId);
+    if (!player) throw new Error('Player not found');
+    if (player.chips + delta < 0) throw new Error('Insufficient chips for this bet');
+    player.chips += delta;
+    DB.chip_transactions.unshift({
+      id: 'tx_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+      player_id: playerId,
+      delta,
+      reason,
+      idempotency_key: idempotencyKey,
+      created_at: Date.now(),
+    });
+    saveDB();
+    return player.chips;
+  },
+
+  signup(name, email, pin) {
+    const cleanName = name.trim();
+    const cleanEmail = email.trim().toLowerCase();
+    if (!cleanName) throw new Error('Enter your full name');
+    if (!cleanEmail.includes('@')) throw new Error('Enter a valid email');
+    if (!/^\d{4}$/.test(pin)) throw new Error('PIN must be exactly 4 digits');
+    if (DB.players.some((p) => p.email === cleanEmail)) throw new Error('Email already registered. Please log in.');
+    const player = {
+      id: 'p_' + Date.now(),
+      name: cleanName,
+      email: cleanEmail,
+      pin,
+      chips: 0,
+      role: 'player',
+      preferred_game: null,
+      created_at: Date.now(),
+    };
+    DB.players.push(player);
+    this.adjustChips(player.id, CONFIG.STARTING_CHIPS, 'signup_bonus', 'signup:' + player.id);
+    DB.currentPlayerId = player.id;
+    saveDB();
+    return player;
+  },
+
+  login(email, pin) {
+    const cleanEmail = email.trim().toLowerCase();
+    const player = DB.players.find((p) => p.email === cleanEmail && p.pin === pin);
+    if (!player) throw new Error('Invalid email or 4-digit PIN');
+    DB.currentPlayerId = player.id;
+    saveDB();
+    return player;
+  },
+
+  logout() {
+    DB.currentPlayerId = null;
+    saveDB();
+  },
+
+  getCurrentPlayer() {
+    if (!DB.currentPlayerId) return null;
+    const p = DB.players.find((x) => x.id === DB.currentPlayerId);
+    if (!p) return null;
+    const seat = DB.seats.find((s) => s.player_id === p.id);
+    return { ...p, seatedTableId: seat ? seat.table_id : null };
+  },
+
+  getTables() {
+    return DB.game_tables.map((t) => {
+      const seated = DB.seats.filter((s) => s.table_id === t.id);
+      const cfg = this.getGameConfig(t.game_key);
+      return {
+        ...t,
+        seatsTaken: seated.length,
+        playerIds: seated.map((s) => s.player_id),
+        status: seated.length >= t.max_seats ? 'Full' : 'Open',
+        rules: cfg.rules,
+        icon: cfg.icon,
+        gameName: cfg.name,
+        enabled: cfg.enabled,
+      };
+    });
+  },
+
+  joinTable(playerId, tableId) {
+    const table = DB.game_tables.find((t) => t.id === tableId);
+    if (!table) throw new Error('Table not found');
+    const cfg = this.getGameConfig(table.game_key);
+    if (!cfg.enabled) throw new Error('This game is coming soon');
+    if (DB.seats.some((s) => s.player_id === playerId)) throw new Error('Leave your current table first');
+    const count = DB.seats.filter((s) => s.table_id === tableId).length;
+    if (count >= table.max_seats) throw new Error('Table is full');
+    DB.seats.push({ id: 's_' + Date.now(), table_id: tableId, player_id: playerId, joined_at: Date.now() });
+    saveDB();
+  },
+
+  leaveTable(playerId) {
+    DB.seats = DB.seats.filter((s) => s.player_id !== playerId);
+    saveDB();
+  },
+
+  getLeaderboard() {
+    return [...DB.players]
+      .sort((a, b) => (b.chips - a.chips) || (a.created_at - b.created_at))
+      .slice(0, CONFIG.LEADERBOARD_SIZE);
+  },
+
+  validateBet(playerId, tableId, amount) {
+    const player = DB.players.find((p) => p.id === playerId);
+    const table = DB.game_tables.find((t) => t.id === tableId);
+    if (!player || !table) throw new Error('Invalid session or table');
+    const bet = Number(amount);
+    if (!Number.isInteger(bet)) throw new Error('Bet must be a whole number');
+    if (bet < table.min_bet) throw new Error(`Minimum bet is ${table.min_bet} chips`);
+    if (bet > player.chips) throw new Error('Not enough chips');
+    return bet;
+  },
+};
+
+// ==================== GAME ENGINES ====================
+const SUITS = ['♠', '♥', '♦', '♣'];
+const RANKS = ['A','2','3','4','5','6','7','8','9','10','J','Q','K'];
+
+function drawCard() {
+  const rank = RANKS[Math.floor(Math.random() * RANKS.length)];
+  const suit = SUITS[Math.floor(Math.random() * SUITS.length)];
+  return { rank, suit, red: suit === '♥' || suit === '♦' };
+}
+
+function drawUniqueCards(n) {
+  const deck = [];
+  for (const s of SUITS) for (const r of RANKS) deck.push({ rank: r, suit: s, red: s === '♥' || s === '♦' });
+  for (let i = deck.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [deck[i], deck[j]] = [deck[j], deck[i]];
+  }
+  return deck.slice(0, n);
+}
+
+function renderCardHTML(c, hidden = false) {
+  if (hidden) return `<div class="w-12 h-16 sm:w-14 sm:h-20 rounded-lg bg-red-900 border-2 border-[#f5f0e1] flex items-center justify-center text-xl font-black text-[#f5f0e1] pop-in">♠</div>`;
+  return `<div class="w-12 h-16 sm:w-14 sm:h-20 card-tile flex flex-col items-center justify-center font-black pop-in ${c.red ? 'card-red' : ''}">
+    <span class="text-base sm:text-lg leading-none">${c.rank}</span>
+    <span class="text-lg sm:text-xl leading-none">${c.suit}</span>
+  </div>`;
+}
+
+// 1. Roulette
+function playRoulette(playerId, tableId, betAmount, betType, singleNum) {
+  const bet = CasinoService.validateBet(playerId, tableId, betAmount);
+  const idem = 'rl_' + Date.now() + '_' + Math.random();
+  const spin = Math.floor(Math.random() * 37);
+  const color = spin === 0 ? 'green' : RED_NUMS.has(spin) ? 'red' : 'black';
+  let won = false;
+  let mult = 1;
+  if (betType === 'red') won = color === 'red';
+  else if (betType === 'black') won = color === 'black';
+  else if (betType === 'even') won = spin !== 0 && spin % 2 === 0;
+  else if (betType === 'odd') won = spin % 2 === 1;
+  else if (betType === 'number') {
+    const pick = Number(singleNum);
+    if (!Number.isInteger(pick) || pick < 0 || pick > 36) throw new Error('Pick a number from 0 to 36');
+    won = spin === pick;
+    mult = 35;
+  }
+  const delta = won ? bet * mult : -bet;
+  CasinoService.adjustChips(playerId, delta, `roulette_${betType}_${spin}`, idem);
+  return { spin, color, won, delta };
+}
+
+// 2. Baccarat (Standard 3rd-card rules)
+function baccVal(c) { return ['10','J','Q','K'].includes(c.rank) ? 0 : c.rank === 'A' ? 1 : Number(c.rank); }
+function baccTotal(hand) { return hand.reduce((a, c) => a + baccVal(c), 0) % 10; }
+
+function playBaccarat(playerId, tableId, betAmount, side) {
+  const bet = CasinoService.validateBet(playerId, tableId, betAmount);
+  const pHand = [drawCard(), drawCard()];
+  const bHand = [drawCard(), drawCard()];
+  let pTot = baccTotal(pHand);
+  let bTot = baccTotal(bHand);
+
+  if (pTot < 8 && bTot < 8) {
+    let pThird = null;
+    if (pTot <= 5) {
+      pThird = drawCard();
+      pHand.push(pThird);
+      pTot = baccTotal(pHand);
+    }
+    if (!pThird) {
+      if (bTot <= 5) { bHand.push(drawCard()); bTot = baccTotal(bHand); }
+    } else {
+      const v = baccVal(pThird);
+      const drawB =
+        bTot <= 2 ||
+        (bTot === 3 && v !== 8) ||
+        (bTot === 4 && v >= 2 && v <= 7) ||
+        (bTot === 5 && v >= 4 && v <= 7) ||
+        (bTot === 6 && (v === 6 || v === 7));
+      if (drawB) { bHand.push(drawCard()); bTot = baccTotal(bHand); }
+    }
+  }
+  const outcome = pTot > bTot ? 'player' : bTot > pTot ? 'banker' : 'tie';
+  let delta = -bet;
+  if (outcome === side) {
+    delta = side === 'player' ? bet : side === 'banker' ? Math.floor(bet * 0.95) : bet * 8;
+  } else if (outcome === 'tie' && side !== 'tie') {
+    delta = 0; // Push on tie
+  }
+  if (delta !== 0) CasinoService.adjustChips(playerId, delta, `baccarat_${side}_vs_${outcome}`, 'bc_' + Date.now());
+  return { pHand, bHand, pTot, bTot, outcome, delta };
+}
+
+// 3. Blackjack
+function bjTotal(hand) {
+  let tot = 0, aces = 0;
+  for (const c of hand) {
+    if (c.rank === 'A') { tot += 11; aces++; }
+    else if (['K','Q','J'].includes(c.rank)) tot += 10;
+    else tot += Number(c.rank);
+  }
+  while (tot > 21 && aces > 0) { tot -= 10; aces--; }
+  return tot;
+}
+
+// 4. Poker 5-card evaluator
+function evalPokerHand(cards) {
+  const rankMap = { '2':2,'3':3,'4':4,'5':5,'6':6,'7':7,'8':8,'9':9,'10':10,'J':11,'Q':12,'K':13,'A':14 };
+  const vals = cards.map((c) => rankMap[c.rank]).sort((a, b) => b - a);
+  const counts = {};
+  vals.forEach((v) => counts[v] = (counts[v] || 0) + 1);
+  const groups = Object.entries(counts).map(([v, c]) => ({ v: Number(v), c })).sort((a, b) => (b.c - a.c) || (b.v - a.v));
+  const flush = cards.every((c) => c.suit === cards[0].suit);
+  const unique = [...new Set(vals)];
+  const straight = unique.length === 5 && (unique[0] - unique[4] === 4 || JSON.stringify(unique) === '[14,5,4,3,2]');
+  const tie = groups.map((g) => g.v);
+  let cat = 0, label = 'High Card';
+  if (straight && flush) { cat = 8; label = 'Straight Flush'; }
+  else if (groups[0].c === 4) { cat = 7; label = 'Four of a Kind'; }
+  else if (groups[0].c === 3 && groups[1].c === 2) { cat = 6; label = 'Full House'; }
+  else if (flush) { cat = 5; label = 'Flush'; }
+  else if (straight) { cat = 4; label = 'Straight'; }
+  else if (groups[0].c === 3) { cat = 3; label = 'Three of a Kind'; }
+  else if (groups[0].c === 2 && groups[1].c === 2) { cat = 2; label = 'Two Pair'; }
+  else if (groups[0].c === 2) { cat = 1; label = 'One Pair'; }
+  const score = cat * 1e8 + tie.reduce((acc, v, i) => acc + v * Math.pow(15, 4 - i), 0);
+  return { score, label };
+}
+
+// ==================== UI STATE & ROUTER ====================
+const State = {
+  view: 'landing',
+  authMode: 'signup',
+  chosenGame: null,
+  tableScope: 'all',
+  activeTableId: null,
+  busy: false,
+  // Per-game live state
+  roulette: { betType: 'red', number: 7, last: null, spinning: false },
+  baccarat: { side: 'player', last: null },
+  blackjack: { active: false, bet: 50, playerHand: [], dealerHand: [], message: '', done: false },
+  craps: { point: null, bet: 25, dice: null, message: '' },
+  poker: { last: null },
+};
+
+function toast(msg, isErr = false) {
+  const box = document.getElementById('toast-box');
+  const el = document.createElement('div');
+  el.className = `pop-in rounded-lg px-4 py-2.5 text-sm font-bold shadow-lg border ${isErr ? 'bg-red-950 border-red-500 text-red-100' : 'bg-zinc-900 border-emerald-600 text-emerald-200'}`;
+  el.textContent = msg;
+  box.appendChild(el);
+  setTimeout(() => el.remove(), 3200);
+}
+
+function syncNavbar() {
+  const me = CasinoService.getCurrentPlayer();
+  document.querySelectorAll('.nav-link').forEach((el) => el.classList.toggle('hidden', !me));
+  const navUser = document.getElementById('nav-user');
+  if (me) {
+    navUser.classList.remove('hidden');
+    navUser.classList.add('flex');
+    document.getElementById('nav-chips').textContent = `🪙 ${me.chips.toLocaleString()}`;
+    document.getElementById('nav-name').textContent = me.name;
+  } else {
+    navUser.classList.add('hidden');
+    navUser.classList.remove('flex');
+  }
+}
+
+function go(view, opts = {}) {
+  if (view !== "interview" && window.Interview) window.Interview.stopTimers();
+  State.view = view;
+  if (opts.chosenGame !== undefined) {
+    State.chosenGame = opts.chosenGame;
+    State.tableScope = opts.chosenGame ? 'chosen' : 'all';
+  }
+  if (opts.tableId !== undefined) State.activeTableId = opts.tableId;
+  render();
+}
+
+// ==================== VIEWS ====================
+function renderLanding() {
+  return `
+    <div class="max-w-lg mx-auto space-y-5 py-4">
+      <div class="text-center space-y-2">
+        <p class="text-red-500 font-black tracking-widest text-xs uppercase">Syntax &amp; Stakes 2.0 • College Fest</p>
+        <h1 class="text-4xl font-black tracking-tight">Fest Casino Night</h1>
+        <p class="text-zinc-400">Sign up to grab <strong class="text-[#f5f0e1]">${CONFIG.STARTING_CHIPS.toLocaleString()} starting chips</strong> and hit the tables.</p>
+      </div>
+      <div class="rounded-lg border border-red-700/70 bg-red-950/40 px-4 py-2.5 text-center text-sm font-bold text-[#f5f0e1]">
+        ♠️ ${CONFIG.PLAY_MONEY_NOTICE} ♦️
+      </div>
+      <div class="rounded-2xl border border-zinc-800 bg-zinc-900/95 p-6 space-y-4 shadow-2xl">
+        <div class="grid grid-cols-2 gap-2">
+          <button id="tab-signup" class="py-2.5 rounded-lg font-extrabold ${State.authMode === 'signup' ? 'bg-red-600 text-white' : 'bg-zinc-800 text-zinc-400'}">Sign Up</button>
+          <button id="tab-login" class="py-2.5 rounded-lg font-extrabold ${State.authMode === 'login' ? 'bg-red-600 text-white' : 'bg-zinc-800 text-zinc-400'}">Log In</button>
+        </div>
+        <form id="auth-form" class="space-y-3">
+          ${State.authMode === 'signup' ? `<input id="f-name" required placeholder="Full Name (e.g. Riya Kulkarni)" class="w-full rounded-lg bg-black border border-zinc-700 focus:border-red-500 outline-none px-4 py-3 text-base" />` : ''}
+          <input id="f-email" required type="email" placeholder="College Email" class="w-full rounded-lg bg-black border border-zinc-700 focus:border-red-500 outline-none px-4 py-3 text-base" />
+          <input id="f-pin" required maxlength="4" pattern="\\d{4}" inputmode="numeric" placeholder="4-Digit PIN" class="w-full rounded-lg bg-black border border-zinc-700 focus:border-red-500 outline-none px-4 py-3 text-base tracking-widest" />
+          <button id="auth-submit-btn" type="submit" data-runaway="1" class="runaway-btn w-full rounded-lg bg-red-600 hover:bg-red-500 py-3 font-black text-lg transition">
+            ${State.authMode === 'signup' ? `Claim ${CONFIG.STARTING_CHIPS} Chips &amp; Play` : 'Enter Casino'}
+          </button>
+        </form>
+        <div class="pt-2 border-t border-zinc-800 flex items-center justify-between text-xs text-zinc-400">
+          <span>Testing fast?</span>
+          <button id="quick-demo-login" class="text-red-400 hover:underline font-bold">Instant Login as Aarav (2,450 🪙)</button>
+        </div>
+      </div>
+    </div>`;
+}
+
+function renderGames() {
+  const tables = CasinoService.getTables();
+  return `
+    <div class="space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h1 class="text-3xl font-black">Which game do you want to play?</h1>
+          <p class="text-sm text-zinc-400 mt-1">Pick a game to browse live tables and claim a seat.</p>
+        </div>
+        <span class="inline-flex items-center gap-2 rounded-full bg-emerald-950/60 border border-emerald-700 px-3 py-1 text-xs font-extrabold text-emerald-300">
+          <span class="h-2.5 w-2.5 rounded-full bg-emerald-400 animate-pulse"></span> LIVE AVAILABILITY
+        </span>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        ${CONFIG.games.map((g) => {
+          const gt = tables.filter((t) => t.game_key === g.key);
+          const open = gt.filter((t) => t.status === 'Open').length;
+          return `
+            <div class="rounded-2xl border border-zinc-800 hover:border-red-700/80 bg-zinc-900/95 p-5 flex flex-col justify-between gap-4 transition">
+              <div class="space-y-2.5">
+                <div class="flex items-center justify-between">
+                  <span class="text-3xl">${g.icon}</span>
+                  ${g.enabled
+                    ? `<span class="text-xs font-extrabold px-2.5 py-1 rounded-full ${open > 0 ? 'bg-emerald-950 text-emerald-300 border border-emerald-700' : 'bg-red-950 text-red-300 border border-red-700'}">${open}/${gt.length} Open</span>`
+                    : `<span class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-zinc-800 text-zinc-300">Coming soon</span>`}
+                </div>
+                <h2 class="text-xl font-black">${g.name}</h2>
+                <p class="text-sm text-zinc-300 leading-relaxed">${g.rules}</p>
+                <p class="text-xs font-semibold text-zinc-400">Min Bet: 🪙 ${g.minBet} • Max Seats: ${g.maxSeats}</p>
+              </div>
+              <button data-pick-game="${g.key}" ${!g.enabled ? 'disabled' : ''} data-runaway-join="1" class="runaway-btn w-full rounded-lg bg-red-600 hover:bg-red-500 disabled:bg-zinc-800 disabled:text-zinc-500 py-2.5 font-extrabold transition">
+                ${g.enabled ? `View ${g.name} Tables →` : 'Coming Soon'}
+              </button>
+            </div>`;
+        }).join('')}
+      </div>
+    </div>`;
+}
+
+function renderTables() {
+  const me = CasinoService.getCurrentPlayer();
+  const tables = CasinoService.getTables();
+  const visible = State.tableScope === 'chosen' && State.chosenGame
+    ? tables.filter((t) => t.game_key === State.chosenGame)
+    : tables;
+  const allFull = visible.length > 0 && visible.every((t) => t.status === 'Full');
+
+  return `
+    <div class="space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <h1 class="text-3xl font-black">Live Tables</h1>
+          <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-950/60 border border-emerald-700 px-2.5 py-1 text-xs font-extrabold text-emerald-300">
+            <span class="h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span> LIVE
+          </span>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          ${State.chosenGame ? `
+            <div class="inline-flex rounded-lg border border-zinc-700 overflow-hidden text-sm font-bold">
+              <button data-scope="chosen" class="px-3 py-1.5 ${State.tableScope === 'chosen' ? 'bg-red-600 text-white' : 'bg-zinc-900 text-zinc-400'}">Chosen game</button>
+              <button data-scope="all" class="px-3 py-1.5 ${State.tableScope === 'all' ? 'bg-red-600 text-white' : 'bg-zinc-900 text-zinc-400'}">All games</button>
+            </div>` : ''}
+          <button data-nav="games" class="px-3 py-1.5 rounded-lg border border-zinc-700 hover:border-red-500 text-sm font-bold">Change game</button>
+        </div>
+      </div>
+
+      ${allFull ? `<div class="rounded-lg border border-amber-600 bg-amber-950/60 px-4 py-3 text-sm font-bold text-amber-200">All full, try another game.</div>` : ''}
+
+      <div class="grid md:grid-cols-2 gap-4">
+        ${visible.map((t) => {
+          const isMine = me && me.seatedTableId === t.id;
+          const seatedElsewhere = me && me.seatedTableId && !isMine;
+          const blocked = !t.enabled || t.status === 'Full' || seatedElsewhere;
+          return `
+            <div class="rounded-2xl border p-5 space-y-3 ${isMine ? 'border-red-500 bg-red-950/25' : 'border-zinc-800 bg-zinc-900/95'}">
+              <div class="flex items-center justify-between gap-2">
+                <h2 class="text-xl font-black">${t.icon} ${t.name}</h2>
+                <span class="text-xs font-extrabold px-2.5 py-1 rounded-full ${t.status === 'Open' ? 'bg-emerald-950 text-emerald-300 border border-emerald-700' : 'bg-red-950 text-red-300 border border-red-700'}">${t.status}</span>
+              </div>
+              <p class="text-sm text-zinc-300">${t.rules}</p>
+              <div class="flex items-center justify-between text-sm font-bold text-zinc-300 pt-1">
+                <span>Min Bet: 🪙 ${t.min_bet}</span>
+                <span>Seats: <span class="text-[#f5f0e1]">${t.seatsTaken}/${t.max_seats}</span></span>
+              </div>
+              <div class="flex gap-2 pt-1">
+                ${isMine ? `
+                  <button data-resume-table="${t.id}" class="flex-1 rounded-lg bg-red-600 hover:bg-red-500 py-2.5 font-extrabold">Play at Table →</button>
+                  <button data-leave-table="1" class="px-4 rounded-lg border border-zinc-600 hover:border-red-500 font-bold">Leave</button>
+                ` : `
+                  <button data-join-table="${t.id}" ${blocked ? 'disabled' : ''} class="w-full rounded-lg bg-red-600 hover:bg-red-500 disabled:bg-zinc-800 disabled:text-zinc-500 py-2.5 font-extrabold transition">
+                    ${!t.enabled ? 'Coming Soon' : t.status === 'Full' ? 'Table Full' : seatedElsewhere ? 'Leave Current Table First' : 'Join Table'}
+                  </button>
+                `}
+              </div>
+            </div>`;
+        }).join('')}
+      </div>
+    </div>`;
+}
+
+function renderPlay() {
+  const me = CasinoService.getCurrentPlayer();
+  const tables = CasinoService.getTables();
+  const table = tables.find((t) => t.id === (State.activeTableId || me?.seatedTableId));
+  if (!me || !table) return `<div class="text-center py-10 space-y-3"><p class="text-zinc-400">You are not seated at a table.</p><button data-nav="tables" class="px-5 py-2.5 rounded-lg bg-red-600 font-bold">Browse Tables</button></div>`;
+
+  let gameHTML = '';
+  if (table.game_key === 'roulette') gameHTML = renderRouletteUI(table, me);
+  else if (table.game_key === 'baccarat') gameHTML = renderBaccaratUI(table, me);
+  else if (table.game_key === 'blackjack') gameHTML = renderBlackjackUI(table, me);
+  else if (table.game_key === 'craps') gameHTML = renderCrapsUI(table, me);
+  else if (table.game_key === 'poker') gameHTML = renderPokerUI(table, me);
+
+  const recentTx = DB.chip_transactions.filter((tx) => tx.player_id === me.id).slice(0, 5);
+
+  return `
+    <div class="max-w-3xl mx-auto space-y-5">
+      <div class="rounded-2xl border border-red-800/70 bg-zinc-900/95 p-5 sm:p-6 space-y-5 shadow-2xl">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-zinc-800 pb-4">
+          <div>
+            <h1 class="text-2xl font-black">${table.icon} ${table.name}</h1>
+            <p class="text-xs text-zinc-400 mt-0.5">Min Bet: 🪙 ${table.min_bet} • Seated: ${table.seatsTaken}/${table.max_seats} • Your Chips: <strong class="text-[#f5f0e1]">🪙 ${me.chips.toLocaleString()}</strong></p>
+          </div>
+          <div class="flex gap-2">
+            <button data-nav="tables" class="px-3 py-2 rounded-lg border border-zinc-700 text-xs font-bold hover:border-zinc-500">All Tables</button>
+            <button data-leave-table="1" class="px-3 py-2 rounded-lg border border-red-600 text-xs font-bold text-red-300 hover:bg-red-950">Leave Table</button>
+          </div>
+        </div>
+        <p class="text-xs sm:text-sm text-zinc-300 bg-black/50 rounded-lg p-3 border border-zinc-800">${table.rules}</p>
+        ${gameHTML}
+      </div>
+
+      <div class="rounded-xl border border-zinc-800 bg-zinc-900/70 p-4 space-y-2">
+        <h3 class="text-xs font-black uppercase tracking-wider text-zinc-400">Recent Chip Ledger</h3>
+        <div class="space-y-1.5 text-xs">
+          ${recentTx.map((tx) => `
+            <div class="flex justify-between items-center py-1 border-b border-zinc-800/70 last:border-0">
+              <span class="text-zinc-300 font-mono">${tx.reason}</span>
+              <span class="font-black ${tx.delta >= 0 ? 'text-emerald-400' : 'text-red-400'}">${tx.delta >= 0 ? '+' : ''}${tx.delta} 🪙</span>
+            </div>`).join('')}
+        </div>
+      </div>
+    </div>`;
+}
+
+function renderRouletteUI(table, me) {
+  const r = State.roulette;
+  const badgeColor = r.last ? (r.last.color === 'red' ? 'bg-red-600' : r.last.color === 'black' ? 'bg-zinc-800 border border-zinc-500' : 'bg-emerald-600') : 'bg-zinc-800';
+  return `
+    <div class="space-y-4">
+      <div class="flex flex-col items-center justify-center rounded-xl bg-black/70 border border-zinc-800 py-5 gap-3">
+        <div class="w-20 h-20 rounded-full flex items-center justify-center text-3xl font-black shadow-lg ${badgeColor} ${r.spinning ? 'wheel-spin' : ''}">
+          ${r.last ? r.last.spin : '🎡'}
+        </div>
+        <p class="text-sm font-bold ${r.last ? (r.last.won ? 'text-emerald-400' : 'text-red-400') : 'text-zinc-400'}">
+          ${r.last ? `Ball landed on ${r.last.spin} (${r.last.color.toUpperCase()}) — ${r.last.won ? `You won +${r.last.delta} chips!` : `Lost ${Math.abs(r.last.delta)} chips.`}` : 'Choose a bet and spin the wheel!'}
+        </p>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+        ${[['red','Red (1:1)'],['black','Black (1:1)'],['even','Even (1:1)'],['odd','Odd (1:1)'],['number','Single # (35:1)']].map(([k, lbl]) => `
+          <button data-rl-type="${k}" class="py-2.5 px-2 rounded-lg text-xs sm:text-sm font-extrabold border ${r.betType === k ? 'bg-red-600 border-red-400 text-white' : 'bg-zinc-800 border-zinc-700 text-zinc-300'}">${lbl}</button>
+        `).join('')}
+      </div>
+      <div class="flex flex-wrap items-center gap-3">
+        ${r.betType === 'number' ? `<label class="text-xs font-bold text-zinc-300">Number (0–36): <input id="rl-num" type="number" min="0" max="36" value="${r.number}" class="ml-1 w-20 rounded bg-black border border-zinc-700 px-2.5 py-2 font-bold" /></label>` : ''}
+        <label class="text-xs font-bold text-zinc-300">Bet: <input id="bet-input" type="number" min="${table.min_bet}" max="${me.chips}" step="25" value="${Math.min(Math.max(table.min_bet, 50), Math.max(table.min_bet, me.chips))}" class="ml-1 w-28 rounded bg-black border border-zinc-700 px-3 py-2 font-bold" /></label>
+        <button id="rl-spin-btn" ${State.busy ? 'disabled' : ''} class="flex-1 min-w-[140px] rounded-lg bg-red-600 hover:bg-red-500 disabled:opacity-50 py-2.5 font-black text-base">Spin Wheel</button>
+      </div>
+    </div>`;
+}
+
+function renderBaccaratUI(table, me) {
+  const b = State.baccarat;
+  return `
+    <div class="space-y-4">
+      <div class="grid sm:grid-cols-2 gap-4 rounded-xl bg-black/70 border border-zinc-800 p-4">
+        <div class="space-y-2 text-center">
+          <p class="text-xs font-black uppercase text-zinc-400">Player Hand ${b.last ? `(${b.last.pTot})` : ''}</p>
+          <div class="flex justify-center gap-2 min-h-[5rem] items-center">${b.last ? b.last.pHand.map((c) => renderCardHTML(c)).join('') : '<span class="text-zinc-600 text-sm">Ready</span>'}</div>
+        </div>
+        <div class="space-y-2 text-center">
+          <p class="text-xs font-black uppercase text-zinc-400">Banker Hand ${b.last ? `(${b.last.bTot})` : ''}</p>
+          <div class="flex justify-center gap-2 min-h-[5rem] items-center">${b.last ? b.last.bHand.map((c) => renderCardHTML(c)).join('') : '<span class="text-zinc-600 text-sm">Ready</span>'}</div>
+        </div>
+      </div>
+      ${b.last ? `<p class="text-center font-extrabold text-sm ${b.last.delta > 0 ? 'text-emerald-400' : b.last.delta < 0 ? 'text-red-400' : 'text-amber-300'}">Outcome: ${b.last.outcome.toUpperCase()} — ${b.last.delta > 0 ? `Won +${b.last.delta} chips!` : b.last.delta < 0 ? `Lost ${Math.abs(b.last.delta)} chips.` : 'Tie Push (0 chips).'}</p>` : ''}
+      <div class="grid grid-cols-3 gap-2">
+        ${[['player','Player (1:1)'],['banker','Banker (0.95:1)'],['tie','Tie (8:1)']].map(([k, lbl]) => `
+          <button data-bc-side="${k}" class="py-2.5 rounded-lg text-xs sm:text-sm font-extrabold border ${b.side === k ? 'bg-red-600 border-red-400 text-white' : 'bg-zinc-800 border-zinc-700 text-zinc-300'}">${lbl}</button>
+        `).join('')}
+      </div>
+      <div class="flex flex-wrap items-center gap-3">
+        <label class="text-xs font-bold text-zinc-300">Bet: <input id="bet-input" type="number" min="${table.min_bet}" max="${me.chips}" step="25" value="${Math.min(Math.max(table.min_bet, 50), Math.max(table.min_bet, me.chips))}" class="ml-1 w-28 rounded bg-black border border-zinc-700 px-3 py-2 font-bold" /></label>
+        <button id="bc-deal-btn" ${State.busy ? 'disabled' : ''} class="flex-1 min-w-[140px] rounded-lg bg-red-600 hover:bg-red-500 disabled:opacity-50 py-2.5 font-black text-base">Deal Baccarat</button>
+      </div>
+    </div>`;
+}
+
+function renderBlackjackUI(table, me) {
+  const bj = State.blackjack;
+  return `
+    <div class="space-y-4">
+      <div class="grid sm:grid-cols-2 gap-4 rounded-xl bg-black/70 border border-zinc-800 p-4">
+        <div class="space-y-2 text-center">
+          <p class="text-xs font-black uppercase text-zinc-400">Dealer ${bj.dealerHand.length ? (bj.done ? `(${bjTotal(bj.dealerHand)})` : '(?)') : ''}</p>
+          <div class="flex justify-center flex-wrap gap-2 min-h-[5rem] items-center">
+            ${bj.dealerHand.length ? bj.dealerHand.map((c, i) => renderCardHTML(c, !bj.done && i === 1)).join('') : '<span class="text-zinc-600 text-sm">Place bet &amp; Deal</span>'}
+          </div>
+        </div>
+        <div class="space-y-2 text-center">
+          <p class="text-xs font-black uppercase text-zinc-400">Your Hand ${bj.playerHand.length ? `(${bjTotal(bj.playerHand)})` : ''}</p>
+          <div class="flex justify-center flex-wrap gap-2 min-h-[5rem] items-center">
+            ${bj.playerHand.length ? bj.playerHand.map((c) => renderCardHTML(c)).join('') : '<span class="text-zinc-600 text-sm">Ready</span>'}
+          </div>
+        </div>
+      </div>
+      ${bj.message ? `<p class="text-center font-extrabold text-sm text-amber-300">${bj.message}</p>` : ''}
+      ${!bj.active ? `
+        <div class="flex flex-wrap items-center gap-3">
+          <label class="text-xs font-bold text-zinc-300">Bet: <input id="bet-input" type="number" min="${table.min_bet}" max="${me.chips}" step="25" value="${Math.min(Math.max(table.min_bet, bj.bet), Math.max(table.min_bet, me.chips))}" class="ml-1 w-28 rounded bg-black border border-zinc-700 px-3 py-2 font-bold" /></label>
+          <button id="bj-deal-btn" class="flex-1 rounded-lg bg-red-600 hover:bg-red-500 py-2.5 font-black text-base">Deal Hand</button>
+        </div>` : `
+        <div class="grid grid-cols-2 gap-3">
+          <button id="bj-hit-btn" class="rounded-lg bg-emerald-700 hover:bg-emerald-600 py-3 font-black text-base">Hit</button>
+          <button id="bj-stand-btn" class="rounded-lg bg-red-600 hover:bg-red-500 py-3 font-black text-base">Stand</button>
+        </div>`}
+    </div>`;
+}
+
+function renderCrapsUI(table, me) {
+  const c = State.craps;
+  return `
+    <div class="space-y-4">
+      <div class="flex flex-col items-center justify-center rounded-xl bg-black/70 border border-zinc-800 py-6 gap-3">
+        <div class="flex gap-4">
+          <div class="w-16 h-16 rounded-xl bg-[#f5f0e1] text-black font-black text-3xl flex items-center justify-center shadow pop-in">${c.dice ? c.dice[0] : '🎲'}</div>
+          <div class="w-16 h-16 rounded-xl bg-[#f5f0e1] text-black font-black text-3xl flex items-center justify-center shadow pop-in">${c.dice ? c.dice[1] : '🎲'}</div>
+        </div>
+        <p class="text-xs font-black uppercase tracking-wider ${c.point ? 'text-amber-400' : 'text-zinc-400'}">
+          ${c.point ? `POINT IS ON: ${c.point} (Roll ${c.point} before 7 to win!)` : 'COME-OUT ROLL (7/11 wins, 2/3/12 loses)'}
+        </p>
+        ${c.message ? `<p class="text-sm font-extrabold text-[#f5f0e1]">${c.message}</p>` : ''}
+      </div>
+      <div class="flex flex-wrap items-center gap-3">
+        ${!c.point ? `<label class="text-xs font-bold text-zinc-300">Pass Line Bet: <input id="bet-input" type="number" min="${table.min_bet}" max="${me.chips}" step="25" value="${Math.min(Math.max(table.min_bet, c.bet), Math.max(table.min_bet, me.chips))}" class="ml-1 w-28 rounded bg-black border border-zinc-700 px-3 py-2 font-bold" /></label>` : `<span class="text-xs font-bold text-amber-300">Active Bet: 🪙 ${c.bet}</span>`}
+        <button id="craps-roll-btn" class="flex-1 rounded-lg bg-red-600 hover:bg-red-500 py-2.5 font-black text-base">${c.point ? `Roll for Point (${c.point})` : 'Roll Come-Out Dice'}</button>
+      </div>
+    </div>`;
+}
+
+function renderPokerUI(table, me) {
+  const seatedPlayers = table.playerIds.map((pid) => DB.players.find((p) => p.id === pid)).filter(Boolean);
+  const ready = seatedPlayers.length >= 2;
+  const pk = State.poker;
+  return `
+    <div class="space-y-4">
+      <div class="rounded-xl bg-black/70 border border-zinc-800 p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <p class="text-xs font-black uppercase text-zinc-400">Seated Players (${seatedPlayers.length}/${table.max_seats})</p>
+          <span class="text-xs font-bold text-zinc-300">${seatedPlayers.map((p) => p.name).join(', ')}</span>
+        </div>
+        ${!ready ? `
+          <div class="py-6 text-center space-y-3">
+            <p class="text-lg font-black text-amber-300">Waiting for players...</p>
+            <p class="text-xs text-zinc-400">5-card Poker Showdown needs at least 2 seated players at this table.</p>
+            <button id="poker-invite-btn" class="px-4 py-2 rounded-lg border border-zinc-600 hover:border-red-500 text-xs font-bold">Seat Another Fest Player to Test</button>
+          </div>` : `
+          ${pk.last ? `
+            <div class="space-y-3 pt-2">
+              <div class="grid sm:grid-cols-2 gap-3">
+                ${pk.last.hands.map((h) => `
+                  <div class="rounded-lg border p-3 ${h.isWinner ? 'border-emerald-500 bg-emerald-950/30' : 'border-zinc-800 bg-zinc-900/70'}">
+                    <div class="flex justify-between text-xs font-bold mb-2">
+                      <span>${h.name} ${h.isWinner ? '🏆' : ''}</span>
+                      <span class="text-amber-300">${h.eval.label}</span>
+                    </div>
+                    <div class="flex gap-1.5 justify-center">${h.cards.map((c) => renderCardHTML(c)).join('')}</div>
+                  </div>`).join('')}
+              </div>
+              <p class="text-center font-extrabold text-sm ${pk.last.delta >= 0 ? 'text-emerald-400' : 'text-red-400'}">${pk.last.summary}</p>
+            </div>` : `<p class="text-center text-sm text-zinc-400 py-4">Table ready! Ante up for a 5-card showdown.</p>`}
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <label class="text-xs font-bold text-zinc-300">Ante: <input id="bet-input" type="number" min="${table.min_bet}" max="${me.chips}" step="25" value="${Math.min(Math.max(table.min_bet, 50), Math.max(table.min_bet, me.chips))}" class="ml-1 w-28 rounded bg-black border border-zinc-700 px-3 py-2 font-bold" /></label>
+            <button id="poker-deal-btn" class="flex-1 rounded-lg bg-red-600 hover:bg-red-500 py-2.5 font-black text-base">Deal 5-Card Showdown</button>
+          </div>`}
+      </div>
+    </div>`;
+}
+
+function renderLeaderboard() {
+  const rows = CasinoService.getLeaderboard();
+  const me = CasinoService.getCurrentPlayer();
+  return `
+    <div class="max-w-2xl mx-auto space-y-5">
+      <div class="flex items-center justify-between">
+        <div>
+          <h1 class="text-3xl font-black">🏆 Top ${CONFIG.LEADERBOARD_SIZE} Chip Holders</h1>
+          <p class="text-xs text-zinc-400 mt-1">Ties broken by earliest sign-up. Updates every 3 seconds.</p>
+        </div>
+        <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-950/60 border border-emerald-700 px-2.5 py-1 text-xs font-extrabold text-emerald-300">
+          <span class="h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span> LIVE
+        </span>
+      </div>
+      <div class="rounded-2xl border border-zinc-800 overflow-hidden bg-zinc-900/95 shadow-xl">
+        ${rows.map((r, i) => {
+          const isMe = me && r.id === me.id;
+          return `
+            <div class="flex items-center justify-between px-5 py-3.5 border-b border-zinc-800 last:border-0 ${isMe ? 'bg-red-950/60 border-l-4 border-l-red-500' : ''}">
+              <div class="flex items-center gap-4">
+                <span class="w-8 font-black text-red-400">#${i + 1}</span>
+                <div>
+                  <span class="font-bold text-base sm:text-lg">${r.name}</span>
+                  ${isMe ? '<span class="ml-2 text-xs font-black uppercase px-2 py-0.5 rounded bg-red-600 text-white">You</span>' : ''}
+                </div>
+              </div>
+              <span class="font-black text-base sm:text-lg">🪙 ${r.chips.toLocaleString()}</span>
+            </div>`;
+        }).join('')}
+      </div>
+    </div>`;
+}
+
+// ==================== RENDER & EVENT BINDING ====================
+function render() {
+  syncNavbar();
+  const root = document.getElementById('app-root');
+  if (State.view === 'landing') root.innerHTML = renderLanding();
+  else if (State.view === 'games') root.innerHTML = renderGames();
+  else if (State.view === 'tables') root.innerHTML = renderTables();
+  else if (State.view === 'play') root.innerHTML = renderPlay();
+  else if (State.view === 'leaderboard') root.innerHTML = renderLeaderboard();
+  else if (State.view === 'interview') root.innerHTML = renderInterview();
+  bindViewEvents();
+}
+
+function bindViewEvents() {
+  if (window.Mascot) window.Mascot.bindRunaway();
+  if (State.view === "interview" && window.Interview) window.Interview.bindEvents();
+  const me = CasinoService.getCurrentPlayer();
+  const tableId = State.activeTableId || me?.seatedTableId;
+
+  // Landing auth
+  document.getElementById('tab-signup')?.addEventListener('click', () => { State.authMode = 'signup'; render(); });
+  document.getElementById('tab-login')?.addEventListener('click', () => { State.authMode = 'login'; render(); });
+  document.getElementById('quick-demo-login')?.addEventListener('click', () => {
+    CasinoService.login('aarav@fest.edu', '1111');
+    AudioFX.chip();
+    toast('Logged in as Aarav Shah!');
+    go('games');
+  });
+  document.getElementById('auth-form')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    try {
+      const email = document.getElementById('f-email').value;
+      const pin = document.getElementById('f-pin').value;
+      if (State.authMode === 'signup') {
+        const name = document.getElementById('f-name').value;
+        CasinoService.signup(name, email, pin);
+        AudioFX.win();
+        toast(`Welcome! ${CONFIG.STARTING_CHIPS} starting chips credited.`);
+      } else {
+        CasinoService.login(email, pin);
+        AudioFX.chip();
+        toast('Welcome back to the casino!');
+      }
+      go('games');
+    } catch (err) { toast(err.message, true); }
+  });
+
+  // Game picker & table nav
+  document.querySelectorAll('[data-pick-game]').forEach((btn) =>
+    btn.addEventListener('click', () => go('tables', { chosenGame: btn.dataset.pickGame }))
+  );
+  document.querySelectorAll('[data-scope]').forEach((btn) =>
+    btn.addEventListener('click', () => { State.tableScope = btn.dataset.scope; render(); })
+  );
+  document.querySelectorAll('[data-nav]').forEach((btn) =>
+    btn.addEventListener('click', () => go(btn.dataset.nav))
+  );
+  document.querySelectorAll('[data-join-table]').forEach((btn) =>
+    btn.addEventListener('click', () => {
+      try {
+        CasinoService.joinTable(me.id, btn.dataset.joinTable);
+        AudioFX.chip();
+        toast('Seat claimed!');
+        go('play', { tableId: btn.dataset.joinTable });
+      } catch (err) { toast(err.message, true); render(); }
+    })
+  );
+  document.querySelectorAll('[data-resume-table]').forEach((btn) =>
+    btn.addEventListener('click', () => go('play', { tableId: btn.dataset.resumeTable }))
+  );
+  document.querySelectorAll('[data-leave-table]').forEach((btn) =>
+    btn.addEventListener('click', () => {
+      if (!me) return;
+      CasinoService.leaveTable(me.id);
+      State.blackjack = { active: false, bet: 50, playerHand: [], dealerHand: [], message: '', done: false };
+      State.craps = { point: null, bet: 25, dice: null, message: '' };
+      toast('Left table.');
+      go('tables');
+    })
+  );
+
+  // Roulette
+  document.querySelectorAll('[data-rl-type]').forEach((btn) =>
+    btn.addEventListener('click', () => { State.roulette.betType = btn.dataset.rlType; render(); })
+  );
+  document.getElementById('rl-spin-btn')?.addEventListener('click', () => {
+    try {
+      const bet = Number(document.getElementById('bet-input').value);
+      const numEl = document.getElementById('rl-num');
+      if (numEl) State.roulette.number = Number(numEl.value);
+      State.busy = true;
+      State.roulette.spinning = true;
+      AudioFX.chip();
+      render();
+      setTimeout(() => {
+        try {
+          const res = playRoulette(me.id, tableId, bet, State.roulette.betType, State.roulette.number);
+          State.roulette.last = res;
+          res.won ? AudioFX.win() : AudioFX.lose();
+        } catch (err) { toast(err.message, true); }
+        State.busy = false;
+        State.roulette.spinning = false;
+        render();
+      }, 650);
+    } catch (err) { State.busy = false; toast(err.message, true); render(); }
+  });
+
+  // Baccarat
+  document.querySelectorAll('[data-bc-side]').forEach((btn) =>
+    btn.addEventListener('click', () => { State.baccarat.side = btn.dataset.bcSide; render(); })
+  );
+  document.getElementById('bc-deal-btn')?.addEventListener('click', () => {
+    try {
+      const bet = Number(document.getElementById('bet-input').value);
+      AudioFX.deal();
+      const res = playBaccarat(me.id, tableId, bet, State.baccarat.side);
+      State.baccarat.last = res;
+      res.delta > 0 ? AudioFX.win() : res.delta < 0 ? AudioFX.lose() : AudioFX.chip();
+      render();
+    } catch (err) { toast(err.message, true); }
+  });
+
+  // Blackjack
+  document.getElementById('bj-deal-btn')?.addEventListener('click', () => {
+    try {
+      const bet = CasinoService.validateBet(me.id, tableId, Number(document.getElementById('bet-input').value));
+      CasinoService.adjustChips(me.id, -bet, 'blackjack_wager', 'bj_w_' + Date.now());
+      AudioFX.deal();
+      const pHand = [drawCard(), drawCard()];
+      const dHand = [drawCard(), drawCard()];
+      const pTot = bjTotal(pHand);
+      if (pTot === 21) {
+        const winAmt = Math.floor(bet * 2.5);
+        CasinoService.adjustChips(me.id, winAmt, 'blackjack_natural_3_2', 'bj_nat_' + Date.now());
+        AudioFX.win();
+        State.blackjack = { active: false, bet, playerHand: pHand, dealerHand: dHand, done: true, message: `BLACKJACK! Pays 3:2 (+${winAmt - bet} net chips)!` };
+      } else {
+        State.blackjack = { active: true, bet, playerHand: pHand, dealerHand: dHand, done: false, message: 'Hit or Stand?' };
+      }
+      render();
+    } catch (err) { toast(err.message, true); }
+  });
+  document.getElementById('bj-hit-btn')?.addEventListener('click', () => {
+    const bj = State.blackjack;
+    bj.playerHand.push(drawCard());
+    AudioFX.deal();
+    if (bjTotal(bj.playerHand) > 21) {
+      bj.active = false; bj.done = true;
+      bj.message = `Bust (${bjTotal(bj.playerHand)})! Lost ${bj.bet} chips.`;
+      AudioFX.lose();
+    }
+    render();
+  });
+  document.getElementById('bj-stand-btn')?.addEventListener('click', () => {
+    const bj = State.blackjack;
+    while (bjTotal(bj.dealerHand) < 17) bj.dealerHand.push(drawCard());
+    const pT = bjTotal(bj.playerHand), dT = bjTotal(bj.dealerHand);
+    bj.active = false; bj.done = true;
+    if (dT > 21 || pT > dT) {
+      CasinoService.adjustChips(me.id, bj.bet * 2, 'blackjack_win', 'bj_win_' + Date.now());
+      bj.message = `You win ${pT} vs ${dT}! (+${bj.bet} net chips)`;
+      AudioFX.win();
+    } else if (pT === dT) {
+      CasinoService.adjustChips(me.id, bj.bet, 'blackjack_push', 'bj_push_' + Date.now());
+      bj.message = `Push at ${pT}. Bet returned.`;
+      AudioFX.chip();
+    } else {
+      bj.message = `Dealer wins ${dT} vs ${pT}. Lost ${bj.bet} chips.`;
+      AudioFX.lose();
+    }
+    render();
+  });
+
+  // Craps (Pass Line)
+  document.getElementById('craps-roll-btn')?.addEventListener('click', () => {
+    try {
+      const c = State.craps;
+      if (!c.point) {
+        c.bet = CasinoService.validateBet(me.id, tableId, Number(document.getElementById('bet-input').value));
+        CasinoService.adjustChips(me.id, -c.bet, 'craps_pass_wager', 'cr_w_' + Date.now());
+      }
+      const d1 = 1 + Math.floor(Math.random() * 6), d2 = 1 + Math.floor(Math.random() * 6);
+      const sum = d1 + d2;
+      c.dice = [d1, d2];
+      if (!c.point) {
+        if (sum === 7 || sum === 11) {
+          CasinoService.adjustChips(me.id, c.bet * 2, 'craps_comeout_win', 'cr_win_' + Date.now());
+          c.message = `Rolled ${sum}! Natural Pass Line win (+${c.bet} net chips)!`;
+          AudioFX.win();
+        } else if ([2,3,12].includes(sum)) {
+          c.message = `Rolled ${sum} (Craps). Lost ${c.bet} chips.`;
+          AudioFX.lose();
+        } else {
+          c.point = sum;
+          c.message = `Point established at ${sum}! Roll ${sum} again before 7.`;
+          AudioFX.chip();
+        }
+      } else {
+        if (sum === c.point) {
+          CasinoService.adjustChips(me.id, c.bet * 2, 'craps_point_win', 'cr_pt_' + Date.now());
+          c.message = `Hit the Point ${sum}! You win +${c.bet} net chips!`;
+          c.point = null;
+          AudioFX.win();
+        } else if (sum === 7) {
+          c.message = `Seven-out! Lost ${c.bet} chips.`;
+          c.point = null;
+          AudioFX.lose();
+        } else {
+          c.message = `Rolled ${sum}. Point is still ${c.point} — roll again!`;
+          AudioFX.deal();
+        }
+      }
+      render();
+    } catch (err) { toast(err.message, true); }
+  });
+
+  // Poker 5-card showdown
+  document.getElementById('poker-invite-btn')?.addEventListener('click', () => {
+    const freeBot = DB.players.find((p) => p.id !== me.id && !DB.seats.some((s) => s.player_id === p.id));
+    if (!freeBot) return toast('All demo players are currently seated elsewhere', true);
+    DB.seats.push({ id: 's_bot_' + Date.now(), table_id: tableId, player_id: freeBot.id, joined_at: Date.now() });
+    saveDB();
+    toast(`${freeBot.name} joined your Poker table!`);
+    render();
+  });
+  document.getElementById('poker-deal-btn')?.addEventListener('click', () => {
+    try {
+      const ante = CasinoService.validateBet(me.id, tableId, Number(document.getElementById('bet-input').value));
+      const table = CasinoService.getTables().find((t) => t.id === tableId);
+      const players = table.playerIds.map((pid) => DB.players.find((p) => p.id === pid)).filter(Boolean);
+      if (players.length < 2) throw new Error('Need at least 2 players seated');
+      const cards = drawUniqueCards(players.length * 5);
+      const hands = players.map((p, idx) => {
+        const hand = cards.slice(idx * 5, idx * 5 + 5);
+        return { id: p.id, name: p.name, cards: hand, eval: evalPokerHand(hand), isWinner: false };
+      });
+      hands.sort((a, b) => b.eval.score - a.eval.score);
+      const winner = hands[0];
+      winner.isWinner = true;
+      const pot = ante * (players.length - 1);
+      const delta = winner.id === me.id ? pot : -ante;
+      CasinoService.adjustChips(me.id, delta, `poker_showdown_${winner.eval.label}`, 'pk_' + Date.now());
+      winner.id === me.id ? AudioFX.win() : AudioFX.lose();
+      State.poker.last = {
+        hands,
+        delta,
+        summary: winner.id === me.id
+          ? `You won the showdown with ${winner.eval.label}! (+${pot} chips)`
+          : `${winner.name} won with ${winner.eval.label}. You lost ${ante} chips.`,
+      };
+      render();
+    } catch (err) { toast(err.message, true); }
+  });
+}
+
+// ==================== GLOBAL CONTROLS & LIVE 3s POLLING ====================
+document.getElementById('nav-brand').addEventListener('click', () => go(CasinoService.getCurrentPlayer() ? 'games' : 'landing'));
+document.getElementById('logout-btn').addEventListener('click', () => { CasinoService.logout(); toast('Logged out.'); go('landing'); });
+document.getElementById('mute-btn').addEventListener('click', (e) => {
+  const m = AudioFX.toggleMute();
+  e.target.textContent = m ? '🔇 Muted' : '🔊 Sound';
+});
+document.getElementById('reset-demo-btn').addEventListener('click', () => {
+  DB = createSeedDB();
+  saveDB();
+  toast('Demo data reset!');
+  go('landing');
+});
+
+// Simulated live fest activity every POLL_MS (only moves idle demo bots, never the active user)
+setInterval(() => {
+  const me = CasinoService.getCurrentPlayer();
+  const bots = DB.players.filter((p) => p.id.startsWith('p') && p.id.length <= 2 && p.id !== me?.id);
+  if (bots.length && Math.random() < 0.45) {
+    const bot = bots[Math.floor(Math.random() * bots.length)];
+    const existing = DB.seats.find((s) => s.player_id === bot.id);
+    if (existing && Math.random() < 0.35) {
+      DB.seats = DB.seats.filter((s) => s.player_id !== bot.id);
+    } else if (!existing) {
+      const openTables = CasinoService.getTables().filter((t) => t.status === 'Open' && t.enabled);
+      if (openTables.length) {
+        const target = openTables[Math.floor(Math.random() * openTables.length)];
+        DB.seats.push({ id: 's_sim_' + Date.now(), table_id: target.id, player_id: bot.id, joined_at: Date.now() });
+      }
+    }
+    saveDB();
+  }
+  if (['games', 'tables', 'leaderboard'].includes(State.view)) render();
+}, CONFIG.POLL_MS);
+
+// ==================== DROP 1 & 2: CHIPPY 3D MASCOT & MOOD ENGINE ====================
+const Mascot = (() => {
+  const MOODS = {
+    happy: {
+      label: 'HAPPY',
+      cls: 'mood-happy',
+      badge: 'bg-emerald-950 text-emerald-300 border-emerald-700',
+      svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80"><defs><radialGradient id="g1" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#fde68a"/><stop offset="100%" stop-color="#f59e0b"/></radialGradient></defs><circle cx="40" cy="40" r="30" fill="url(#g1)"/><circle cx="29" cy="34" r="4.5" fill="#18181b"/><circle cx="51" cy="34" r="4.5" fill="#18181b"/><circle cx="30.5" cy="32.5" r="1.5" fill="#fff"/><circle cx="52.5" cy="32.5" r="1.5" fill="#fff"/><path d="M26 47 Q40 60 54 47" stroke="#18181b" stroke-width="4" fill="none" stroke-linecap="round"/><text x="62" y="20" font-size="14">✨</text></svg>`,
+    },
+    bored: {
+      label: 'BORED',
+      cls: 'mood-bored',
+      badge: 'bg-indigo-950 text-indigo-300 border-indigo-700',
+      svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80"><defs><radialGradient id="g2" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#c7d2fe"/><stop offset="100%" stop-color="#6366f1"/></radialGradient></defs><circle cx="40" cy="40" r="30" fill="url(#g2)"/><line x1="23" y1="34" x2="35" y2="34" stroke="#18181b" stroke-width="4" stroke-linecap="round"/><line x1="45" y1="34" x2="57" y2="34" stroke="#18181b" stroke-width="4" stroke-linecap="round"/><ellipse cx="40" cy="51" rx="7" ry="5" fill="#18181b"/><text x="56" y="20" font-size="13" font-weight="900" fill="#e0e7ff">Zzz</text></svg>`,
+    },
+    missed: {
+      label: 'MISSED YOU',
+      cls: 'mood-missed',
+      badge: 'bg-rose-950 text-rose-300 border-rose-700',
+      svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80"><defs><radialGradient id="g3" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#fecdd3"/><stop offset="100%" stop-color="#f43f5e"/></radialGradient></defs><circle cx="40" cy="40" r="30" fill="url(#g3)"/><circle cx="29" cy="35" r="5.5" fill="#18181b"/><circle cx="51" cy="35" r="5.5" fill="#18181b"/><circle cx="27.5" cy="33" r="2.2" fill="#fff"/><circle cx="49.5" cy="33" r="2.2" fill="#fff"/><circle cx="22" cy="43" r="4" fill="#fb7185" opacity="0.7"/><circle cx="58" cy="43" r="4" fill="#fb7185" opacity="0.7"/><path d="M31 50 Q40 57 49 50" stroke="#18181b" stroke-width="3.5" fill="none" stroke-linecap="round"/><text x="58" y="20" font-size="14">💖</text></svg>`,
+    },
+    annoyed: {
+      label: 'ANNOYED',
+      cls: 'mood-annoyed',
+      badge: 'bg-orange-950 text-orange-300 border-orange-600',
+      svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80"><defs><radialGradient id="g4" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#fdba74"/><stop offset="100%" stop-color="#ea580c"/></radialGradient></defs><circle cx="40" cy="40" r="30" fill="url(#g4)"/><line x1="22" y1="28" x2="36" y2="33" stroke="#18181b" stroke-width="4" stroke-linecap="round"/><line x1="58" y1="28" x2="44" y2="33" stroke="#18181b" stroke-width="4" stroke-linecap="round"/><circle cx="29" cy="37" r="3.8" fill="#18181b"/><circle cx="51" cy="37" r="3.8" fill="#18181b"/><path d="M29 54 Q40 46 51 54" stroke="#18181b" stroke-width="4" fill="none" stroke-linecap="round"/><text x="58" y="20" font-size="14">💢</text></svg>`,
+    },
+  };
+
+  // Mood-matched lines (3+ per action so never the same line twice in a row)
+  const LINES = {
+    happy: {
+      click: ['Bold click! That is high-roller energy.', 'Ooh, decisive! I like your casino instincts.', 'Tap, tap, chips on the felt—let us roll!'],
+      scroll: ['Hit rock bottom? Relax, only the footer is down here.', 'Checking the fine print at the bottom? Smart player!', 'Bottom of the house! Ready to climb the leaderboard?'],
+      input: ['Typing like a future chip millionaire!', 'Fast fingers—just do not leak that secret 4-digit PIN.', 'Entering the VIP list? Make it legendary.'],
+      hoverImg: ['Admiring the crest? Pure 24-karat fest pixels.', 'Careful hovering over me, I charge a tip in chips!', 'Looking sharp, right? Shiny graphics bring lucky spins.'],
+      copy: ['Copying stats? Take notes, the leaderboard is watching!', 'Ctrl+C detected—borrowing my winning strategy?', 'Saved to clipboard! Just do not copy someone else’s PIN.'],
+      dblclick: ['Double-click! Trying to double down already?', 'Easy on the mouse, high roller—one click spends plenty!'],
+      resize: ['Resizing the casino floor? I look good at every width!', 'Rearranging the VIP lounge? Nice view from here.'],
+    },
+    bored: {
+      click: ['Oh, you ARE alive! Welcome back from your nap.', 'Finally a click. I was about to deal solitaire to myself.', 'Whoa, movement! Alert the pit crew.'],
+      scroll: ['Scrolling to the bottom hoping excitement lives there?', 'Still scrolling... wake me when you place a bet.'],
+      input: ['Typing... slowly... I have aged three rounds.', 'Ooh, keyboard activity! Searching for your dignity too?'],
+      hoverImg: ['Staring at pictures instead of playing? Riveting.', 'Hovering won’t win chips, friend. Just saying.'],
+      copy: ['Copying text to look busy? Classic.', 'Taking souvenirs while the roulette wheel gathers dust?'],
+      dblclick: ['Double-clicking out of pure boredom? Relatable.', 'Two clicks? Slow down, you might pull a muscle.'],
+      resize: ['Resizing the window as a hobby now? Cool, cool.', 'Changing screen size won’t change your chip count.'],
+    },
+    missed: {
+      click: ['You came back AND clicked! My little chip heart is full.', 'Every click feels sweeter after you left me!', 'Promise you won’t abandon me for another tab again?'],
+      scroll: ['Scrolling right back into my life—love to see it!', 'Exploring every inch since you returned!'],
+      input: ['Writing to me? Or just logging in? Either way I missed you!', 'I love the sound of your typing after that lonely silence.'],
+      hoverImg: ['Checking in on my 3D glow-up? I missed you too!', 'Hover a little longer, I was so lonely while you were gone.'],
+      copy: ['Copying a piece of us to take to another tab?', 'Take whatever you want, just stay on this tab!'],
+      dblclick: ['Double-click of reunion! Best day at the fest.', 'Two clicks to make up for leaving me? Forgiven!'],
+      resize: ['Making more room for the two of us? Adorable.', 'Adjusting the window so you never lose sight of me!'],
+    },
+    annoyed: {
+      click: ['Oh NOW you can click cleanly? Interesting.', 'Click all you want, I am still judging your reflexes.', 'Hmph. Better aim than when you chased that button.'],
+      scroll: ['Scrolling away from your button-chasing trauma?', 'Nothing at the bottom will fix your mouse aim.'],
+      input: ['Typing furiously won’t calm me down, pal.', 'Venting into the input box? Very mature.'],
+      hoverImg: ['Personal space! Quit poking my 3D face.', 'Hovering over me now? Do not make me jump too.'],
+      copy: ['Copying evidence? The button moved on its own, I swear!', 'Ctrl+C won’t copy my reflexes.'],
+      dblclick: ['Rage double-clicking? Take a breath, high roller.', 'Double-click won’t intimidate this pit boss.'],
+      resize: ['Shrinking the window to trap the button? Clever, still rude.', 'Resizing won’t save you from my sass.'],
+    },
+  };
+
+  const CHASE_LINES = [
+    'Haha, too slow! That button has commitment issues.',
+    'Missed again! Are you playing on a trackpad or a potato?',
+    'Strike three! One more try and maybe it’ll stop running.',
+  ];
+
+  let mood = 'happy';
+  let lastSpokeAt = 0;
+  let hideTimer = null;
+  let idleTimer = null;
+  let lastLine = {};
+  let runawayCount = 0;
+  let scrolledBottomRecently = false;
+
+  function svgUri(svg) {
+    return 'data:image/svg+xml,' + encodeURIComponent(svg);
+  }
+
+  function setMood(nextMood, customLine = null) {
+    const changed = mood !== nextMood;
+    mood = nextMood;
+    const cfg = MOODS[mood];
+    const stage = document.getElementById('mascot-stage');
+    const cube = document.getElementById('mascot-3d');
+    const img = document.getElementById('mascot-avatar-img');
+    const badge = document.getElementById('mascot-mood-badge');
+    if (!stage || !cube || !img || !badge) return;
+
+    stage.className = `mascot-stage cursor-pointer ${cfg.cls}`;
+    img.src = svgUri(cfg.svg);
+    badge.textContent = cfg.label;
+    badge.className = `text-[10px] font-extrabold uppercase px-1.5 py-0.2 rounded border ${cfg.badge}`;
+
+    if (changed) {
+      cube.classList.remove('anim-spin', 'anim-shake');
+      void cube.offsetWidth;
+      cube.classList.add(mood === 'annoyed' ? 'anim-shake' : 'anim-spin');
+    }
+    if (customLine) speak(customLine, true);
+  }
+
+  function speak(text, force = false) {
+    const now = Date.now();
+    if (!force && now - lastSpokeAt < 2000) return;
+    lastSpokeAt = now;
+    const bubble = document.getElementById('mascot-bubble');
+    const txt = document.getElementById('mascot-text');
+    if (!bubble || !txt) return;
+    txt.textContent = text;
+    bubble.classList.remove('speech-hidden');
+    bubble.classList.add('speech-visible');
+    clearTimeout(hideTimer);
+    hideTimer = setTimeout(() => {
+      bubble.classList.remove('speech-visible');
+      bubble.classList.add('speech-hidden');
+    }, 3000);
+  }
+
+  function react(action) {
+    const pool = (LINES[mood] && LINES[mood][action]) || LINES.happy.click;
+    const key = mood + ':' + action;
+    const choices = pool.length > 1 ? pool.filter((l) => l !== lastLine[key]) : pool;
+    const pick = choices[Math.floor(Math.random() * choices.length)];
+    lastLine[key] = pick;
+    speak(pick, false);
+  }
+
+  function resetIdle() {
+    clearTimeout(idleTimer);
+    if (mood === 'bored') {
+      setMood('happy', 'Yes! Back in action—let us win some chips!');
+    }
+    idleTimer = setTimeout(() => {
+      setMood('bored', 'Hello? 15 seconds of silence! Click anything—I’ll even polish the roulette wheel for you.');
+    }, 15000);
+  }
+
+  function bindRunaway() {
+    const targets = document.querySelectorAll('[data-runaway="1"], [data-runaway-join="1"]:not([disabled])');
+    targets.forEach((btn) => {
+      if (btn.dataset.runawayBound) return;
+      btn.dataset.runawayBound = '1';
+      btn.addEventListener('mouseenter', () => {
+        if (runawayCount < 3) {
+          const offsets = [
+            { x: 54, y: -38 },
+            { x: -58, y: -28 },
+            { x: 42, y: 30 },
+          ];
+          const pos = offsets[runawayCount];
+          btn.style.transform = `translate(${pos.x}px, ${pos.y}px)`;
+          setMood('annoyed', CHASE_LINES[runawayCount]);
+          runawayCount++;
+        } else if (runawayCount === 3) {
+          btn.style.transform = 'translate(0px, 0px)';
+          runawayCount++;
+          setMood('happy', 'Fine. You win.');
+        }
+      });
+    });
+  }
+
+  function init() {
+    setMood('happy', 'Hey high roller! I’m Chippy the Pit Boss—try catching that main button if you dare.');
+    resetIdle();
+
+    // 1. Click
+    document.addEventListener('click', (e) => {
+      resetIdle();
+      if (e.target.closest('#mascot-stage')) {
+        setMood('happy', 'Hey, that tickles! Now go win the leaderboard.');
+        return;
+      }
+      if (e.target.closest('button, a')) react('click');
+    });
+
+    // 2. Scroll to bottom
+    window.addEventListener('scroll', () => {
+      resetIdle();
+      const nearBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24;
+      if (nearBottom && !scrolledBottomRecently) {
+        scrolledBottomRecently = true;
+        react('scroll');
+      } else if (!nearBottom) {
+        scrolledBottomRecently = false;
+      }
+    }, { passive: true });
+
+    // 3. Typing in a field
+    document.addEventListener('input', (e) => {
+      resetIdle();
+      if (e.target.matches('input, textarea')) react('input');
+    });
+
+    // 4. Hovering over an image
+    document.addEventListener('mouseover', (e) => {
+      if (e.target.tagName === 'IMG') react('hoverImg');
+    });
+
+    // 5. Copying text
+    document.addEventListener('copy', () => {
+      resetIdle();
+      react('copy');
+    });
+
+    // 6. Double-click & 7. Window resize
+    document.addEventListener('dblclick', () => { resetIdle(); react('dblclick'); });
+    window.addEventListener('resize', () => { resetIdle(); react('resize'); });
+
+    // Idle reset listeners (mousemove, keydown)
+    window.addEventListener('mousemove', resetIdle, { passive: true });
+    window.addEventListener('keydown', resetIdle, { passive: true });
+
+    // Drop 2: Tab switch detection (visibilitychange -> MISSED YOU)
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') {
+        resetIdle();
+        setMood('missed', 'You came back! I thought you left me for another casino tab!');
+      }
+    });
+  }
+
+  return { init, bindRunaway, setMood, react };
+})();
+window.Mascot = Mascot;
+
+// ==================== DROP 3: HIRE OR FIRE — INTERVIEW SHOWDOWN ====================
+const INTERVIEW_KEY = 'fest_casino_interview_v1';
+
+const INTERVIEW_QUESTIONS = [
+  {
+    question: 'Why should BoreBet Corp hire a fest casino mascot who hands out 1,000 play-money chips to strangers?',
+    replies: [
+      { text: 'Because 1,000 free chips pack the floor in 10 seconds—your spreadsheets couldn’t pack a broom closet.', kind: 'witty', patienceHit: 25, confHit: 0, reaction: 'Sir Ledger adjusts his monocle furiously. "Our broom closet is ISO-9001 certified!"' },
+      { text: 'Play-money chips keep the college fest inclusive, safe, and zero-risk for students.', kind: 'safe', patienceHit: 10, confHit: 0, reaction: 'Sir Ledger yawns. "Acceptable compliance jargon. Barely."' },
+      { text: 'Honestly I tried paying rent with our chips and my landlord called security.', kind: 'cringe', patienceHit: 0, confHit: 20, reaction: 'Sir Ledger smirks. "We have security here too. Want to meet them?"' },
+    ],
+  },
+  {
+    question: 'Your Roulette wheel pays 35:1 on single numbers. Explain how that fits our "Zero Excitement" quarterly KPI.',
+    replies: [
+      { text: 'Excitement drives retention—watching 0–36 spin beats staring at your quarterly pie charts.', kind: 'witty', patienceHit: 25, confHit: 0, reaction: 'Sir Ledger’s tie loosens slightly. "Pie charts are a valid adrenaline sport!"' },
+      { text: 'The odds are balanced server-side with Red/Black 1:1 bets for steady gameplay.', kind: 'safe', patienceHit: 10, confHit: 0, reaction: 'Sir Ledger scribbles a note. "Mathematically adequate, emotionally dull."' },
+      { text: 'Wait, 35:1 means we give them 35 wheels, right? I’m not great at math.', kind: 'cringe', patienceHit: 0, confHit: 20, reaction: 'Sir Ledger facepalms. "A casino mascot who can’t count. Incredible."' },
+    ],
+  },
+  {
+    question: 'We noticed your main Sign-Up button literally runs away from users. Care to explain that UX disaster?',
+    replies: [
+      { text: 'It’s a reflex test! Anyone who catches it three times deserves VIP status—and keyboard users sail right through.', kind: 'witty', patienceHit: 25, confHit: 0, reaction: 'Sir Ledger twitches. "Accessible chaos?! That shouldn’t even be legal!"' },
+      { text: 'It only dodges three times before settling down so every player can still sign up.', kind: 'safe', patienceHit: 10, confHit: 0, reaction: 'Sir Ledger nods stiffly. "Predictable chaos is slightly less offensive."' },
+      { text: 'It’s not a feature, the button is just terrified of me.', kind: 'cringe', patienceHit: 0, confHit: 20, reaction: 'Sir Ledger sighs loudly. "Even your own UI wants to quit."' },
+    ],
+  },
+  {
+    question: 'Why should we hire you over a toaster that runs Baccarat third-card rules?',
+    replies: [
+      { text: 'Can a toaster calculate Banker 0.95:1 payouts AND roast you in 3D? Didn’t think so.', kind: 'witty', patienceHit: 25, confHit: 0, reaction: 'Sir Ledger’s monocle fogs up. "Our office toaster has a very strong LinkedIn!"' },
+      { text: 'I enforce full standard third-card draw rules and keep the table fun for players.', kind: 'safe', patienceHit: 10, confHit: 0, reaction: 'Sir Ledger shrugs. "Fine, you beat the toaster by two points."' },
+      { text: 'To be fair, toast is delicious. Maybe hire the toaster.', kind: 'cringe', patienceHit: 0, confHit: 20, reaction: 'Sir Ledger checks his watch. "Drafting the toaster’s offer letter now."' },
+    ],
+  },
+  {
+    question: 'Where do you see yourself in 5 minutes when all your Blackjack tables fill up?',
+    replies: [
+      { text: 'At the top of your Leaderboard—because our atomic seat locks never overbook a single chair.', kind: 'witty', patienceHit: 25, confHit: 0, reaction: 'Sir Ledger slams his clipboard. "How dare you bring up our double-booking scandal!"' },
+      { text: 'Routing players cleanly to open tables with live 3-second seat updates.', kind: 'safe', patienceHit: 10, confHit: 0, reaction: 'Sir Ledger grunts. "Live polling is fine, I suppose."' },
+      { text: 'Probably hiding under Blackjack Table A hoping dealer busts on 17.', kind: 'cringe', patienceHit: 0, confHit: 20, reaction: 'Sir Ledger writes "COWARD" in bold red ink.' },
+    ],
+  },
+  {
+    question: 'Your Poker room says "Waiting for players" with 1 person seated. Isn’t that awkward?',
+    replies: [
+      { text: 'Less awkward than BoreBet Corp’s empty lobby—at least our Craps and Roulette pits are packed!', kind: 'witty', patienceHit: 25, confHit: 0, reaction: 'Sir Ledger gasps. "Our lobby is minimalist, NOT empty!"' },
+      { text: 'A real 5-card showdown needs 2+ players, so we guard fairness before dealing.', kind: 'safe', patienceHit: 10, confHit: 0, reaction: 'Sir Ledger taps his pen. "Fairness is acceptable."' },
+      { text: 'Sometimes I deal cards to my own reflection and still lose.', kind: 'cringe', patienceHit: 0, confHit: 20, reaction: 'Sir Ledger shakes his head. "Tragic. Next question."' },
+    ],
+  },
+  {
+    question: 'What is your biggest weakness—besides Craps Pass Line players yelling at dice?',
+    replies: [
+      { text: 'I care too much about 3:2 Blackjack payouts and making rival interviewers sweat.', kind: 'witty', patienceHit: 25, confHit: 0, reaction: 'Sir Ledger dabs his forehead with a spreadsheet. "I do NOT sweat!"' },
+      { text: 'I get bored after 15 seconds of inactivity, so I keep players engaged.', kind: 'safe', patienceHit: 10, confHit: 0, reaction: 'Sir Ledger mutters. "At least you disclose your idle timers."' },
+      { text: 'I accidentally deleted the entire chip ledger twice before lunch.', kind: 'cringe', patienceHit: 0, confHit: 20, reaction: 'Sir Ledger hits a red panic button. "HR, cancel their parking validation!"' },
+    ],
+  },
+  {
+    question: 'Final check: two players tie on the Top 10 Leaderboard. How do you break the tie?',
+    replies: [
+      { text: 'Earliest sign-up wins—rewarding loyal players instead of whoever bribed Sir Ledger.', kind: 'witty', patienceHit: 25, confHit: 0, reaction: 'Sir Ledger nearly drops his monocle. "Those were consulting fees!"' },
+      { text: 'By earliest sign-up timestamp, updating automatically every 3 seconds.', kind: 'safe', patienceHit: 10, confHit: 0, reaction: 'Sir Ledger nods. "Deterministic tie-breaking. Respectable."' },
+      { text: 'Rock-paper-scissors behind the college auditorium.', kind: 'cringe', patienceHit: 0, confHit: 20, reaction: 'Sir Ledger groans. "Unstructured street games? Disgraceful."' },
+    ],
+  },
+];
+
+const DIFFICULTIES = {
+  easy: { label: 'Easy', time: 14, cringeMult: 0.75, desc: '14s timer • Softer roasts' },
+  normal: { label: 'Normal', time: 10, cringeMult: 1, desc: '10s timer • Classic showdown' },
+  hard: { label: 'Hard', time: 7, cringeMult: 1.25, desc: '7s timer • Brutal HR mode' },
+};
+
+const Interview = (() => {
+  let stats = (() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem(INTERVIEW_KEY) || 'null');
+      if (saved) return saved;
+    } catch (_) {}
+    return { wins: 0, losses: 0, hiredUnlocked: false };
+  })();
+
+  let st = {
+    phase: 'lobby', // lobby | playing | won | lost
+    difficulty: 'normal',
+    confidence: 100,
+    patience: 100,
+    deck: [],
+    roundIdx: 0,
+    currentReplies: [],
+    typedText: '',
+    timeLeft: 10,
+    wittyStreak: 0,
+    wittyTotal: 0,
+    superUsed: false,
+    reaction: 'Sir Ledger opens your resume with visible disdain...',
+    hitTarget: null, // 'confidence' | 'patience' | null
+    locked: false,
+  };
+
+  let countdownId = null;
+  let typewriterId = null;
+
+  function saveStats() {
+    try { localStorage.setItem(INTERVIEW_KEY, JSON.stringify(stats)); } catch (_) {}
+    syncRewardBadges();
+  }
+
+  function syncRewardBadges() {
+    const crown = document.getElementById('mascot-ceo-crown');
+    const eotm = document.getElementById('mascot-eotm-badge');
+    if (crown) crown.classList.toggle('hidden', !stats.hiredUnlocked);
+    if (eotm) eotm.classList.toggle('hidden', !stats.hiredUnlocked);
+  }
+
+  function shuffle(arr) {
+    const a = [...arr];
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  function stopTimers() {
+    clearInterval(countdownId);
+    clearInterval(typewriterId);
+    countdownId = null;
+    typewriterId = null;
+  }
+
+  function getCandidateMood() {
+    if (st.confidence >= 65) return { key: 'happy', label: 'CONFIDENT', color: 'text-emerald-300 border-emerald-600 bg-emerald-950/70' };
+    if (st.confidence >= 35) return { key: 'missed', label: 'NERVOUS', color: 'text-amber-300 border-amber-600 bg-amber-950/70' };
+    return { key: 'annoyed', label: 'PANICKING', color: 'text-red-300 border-red-600 bg-red-950/70' };
+  }
+
+  function syncChippyMood() {
+    const cm = getCandidateMood();
+    if (window.Mascot) window.Mascot.setMood(cm.key);
+  }
+
+  function startMatch(diff = st.difficulty) {
+    stopTimers();
+    st = {
+      phase: 'playing',
+      difficulty: diff,
+      confidence: 100,
+      patience: 100,
+      deck: shuffle(INTERVIEW_QUESTIONS),
+      roundIdx: 0,
+      currentReplies: [],
+      typedText: '',
+      timeLeft: DIFFICULTIES[diff].time,
+      wittyStreak: 0,
+      wittyTotal: 0,
+      superUsed: false,
+      reaction: `Sir Ledger (${CONFIG.rival.name}): "Let’s see if a fest mascot survives corporate scrutiny."`,
+      hitTarget: null,
+      locked: false,
+    };
+    AudioFX.chip();
+    syncChippyMood();
+    loadRound();
+  }
+
+  function loadRound() {
+    stopTimers();
+    if (st.roundIdx >= st.deck.length) {
+      st.deck = shuffle(INTERVIEW_QUESTIONS);
+      st.roundIdx = 0;
+    }
+    const q = st.deck[st.roundIdx];
+    st.currentReplies = shuffle(q.replies);
+    st.typedText = '';
+    st.timeLeft = DIFFICULTIES[st.difficulty].time;
+    st.locked = false;
+    render();
+
+    // Typewriter effect one letter at a time
+    let idx = 0;
+    typewriterId = setInterval(() => {
+      idx++;
+      st.typedText = q.question.slice(0, idx);
+      const qEl = document.getElementById('iv-question-text');
+      if (qEl) qEl.textContent = st.typedText;
+      if (idx >= q.question.length) {
+        clearInterval(typewriterId);
+        typewriterId = null;
+      }
+    }, 22);
+
+    // Countdown timer
+    countdownId = setInterval(() => {
+      if (st.locked || st.phase !== 'playing') return;
+      st.timeLeft--;
+      const tEl = document.getElementById('iv-timer');
+      if (tEl) {
+        tEl.textContent = `${st.timeLeft}s`;
+        tEl.classList.toggle('text-red-400', st.timeLeft <= 3);
+      }
+      if (st.timeLeft <= 0) {
+        handleTimeout();
+      }
+    }, 1000);
+  }
+
+  function finishOrNext() {
+    syncChippyMood();
+    if (st.patience <= 0) {
+      stopTimers();
+      st.patience = 0;
+      st.phase = 'won';
+      stats.wins++;
+      stats.hiredUnlocked = true;
+      saveStats();
+      AudioFX.win();
+      if (window.Mascot) window.Mascot.setMood('happy', 'YOU’RE HIRED! Check out my shiny new CEO Crown & Employee of the Month badge!');
+      render();
+      return;
+    }
+    if (st.confidence <= 0) {
+      stopTimers();
+      st.confidence = 0;
+      st.phase = 'lost';
+      stats.losses++;
+      saveStats();
+      AudioFX.lose();
+      if (window.Mascot) window.Mascot.setMood('bored', 'We’ll get back to you… Classic corporate ghosting. Rematch!');
+      render();
+      return;
+    }
+    render();
+    setTimeout(() => {
+      if (st.phase === 'playing') {
+        st.roundIdx++;
+        st.hitTarget = null;
+        loadRound();
+      }
+    }, 1350);
+  }
+
+  function handleTimeout() {
+    st.locked = true;
+    stopTimers();
+    const dmg = Math.round(20 * DIFFICULTIES[st.difficulty].cringeMult);
+    st.confidence = Math.max(0, st.confidence - dmg);
+    st.wittyStreak = 0;
+    st.hitTarget = 'confidence';
+    st.reaction = `⏰ Time’s up! Sir Ledger smirks: "Awkward silence costs you -${dmg} Confidence."`;
+    AudioFX.lose();
+    finishOrNext();
+  }
+
+  function pickReply(index) {
+    if (st.locked || st.phase !== 'playing') return;
+    st.locked = true;
+    stopTimers();
+    const r = st.currentReplies[index];
+    if (r.kind === 'witty') {
+      st.wittyStreak++;
+      st.wittyTotal++;
+      const isCombo = st.wittyStreak >= 3;
+      const dmg = isCombo ? r.patienceHit * 2 : r.patienceHit;
+      st.patience = Math.max(0, st.patience - dmg);
+      st.hitTarget = 'patience';
+      st.reaction = isCombo
+        ? `🔥 3x WITTY COMBO! DOUBLE DAMAGE (-${dmg} Patience)! ${r.reaction}`
+        : `⚡ WITTY HIT (-${dmg} Patience)! ${r.reaction}`;
+      if (isCombo) st.wittyStreak = 0;
+      AudioFX.win();
+    } else if (r.kind === 'safe') {
+      st.wittyStreak = 0;
+      st.patience = Math.max(0, st.patience - r.patienceHit);
+      st.hitTarget = 'patience';
+      st.reaction = `🛡️ SAFE REPLY (-${r.patienceHit} Patience). ${r.reaction}`;
+      AudioFX.chip();
+    } else {
+      st.wittyStreak = 0;
+      const dmg = Math.round(r.confHit * DIFFICULTIES[st.difficulty].cringeMult);
+      st.confidence = Math.max(0, st.confidence - dmg);
+      st.hitTarget = 'confidence';
+      st.reaction = `💥 CRINGE BACKFIRE (-${dmg} Confidence)! ${r.reaction}`;
+      AudioFX.lose();
+    }
+    finishOrNext();
+  }
+
+  function useSuperCounter() {
+    if (st.locked || st.phase !== 'playing' || st.wittyTotal < 2 || st.superUsed) return;
+    st.locked = true;
+    stopTimers();
+    st.superUsed = true;
+    st.patience = Math.max(0, st.patience - 35);
+    st.confidence = Math.min(100, st.confidence + 10);
+    st.hitTarget = 'patience';
+    st.reaction = `🌟 SUPER COUNTER-QUESTION! Chippy: "Actually, why does ${CONFIG.rival.name} have ZERO Roulette tables and negative vibes?" Sir Ledger takes -35 Patience, Chippy gains +10 Confidence!`;
+    AudioFX.win();
+    finishOrNext();
+  }
+
+  function bindEvents() {
+    document.querySelectorAll('[data-iv-diff]').forEach((b) =>
+      b.addEventListener('click', () => { st.difficulty = b.dataset.ivDiff; render(); })
+    );
+    document.getElementById('iv-start-btn')?.addEventListener('click', () => startMatch(st.difficulty));
+    document.getElementById('iv-rematch-btn')?.addEventListener('click', () => startMatch(st.difficulty));
+    document.querySelectorAll('[data-iv-reply]').forEach((b) =>
+      b.addEventListener('click', () => pickReply(Number(b.dataset.ivReply)))
+    );
+    document.getElementById('iv-super-btn')?.addEventListener('click', useSuperCounter);
+  }
+
+  function getState() { return { st, stats, mood: getCandidateMood() }; }
+
+  return { startMatch, stopTimers, bindEvents, getState, syncRewardBadges };
+})();
+window.Interview = Interview;
+
+function renderInterview() {
+  const { st, stats, mood } = Interview.getState();
+  const rivalSvg = encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80"><rect x="14" y="12" width="52" height="56" rx="12" fill="#e0f2fe"/><circle cx="30" cy="34" r="5" fill="#0f172a"/><circle cx="50" cy="34" r="8" fill="none" stroke="#0284c7" stroke-width="3"/><circle cx="50" cy="34" r="4" fill="#0f172a"/><line x1="28" y1="52" x2="52" y2="50" stroke="#0f172a" stroke-width="4" stroke-linecap="round"/><polygon points="40,58 34,74 46,74" fill="#0284c7"/></svg>`);
+
+  if (st.phase === 'lobby') {
+    return `
+      <div class="max-w-2xl mx-auto rounded-2xl border border-sky-700/70 bg-zinc-900/95 p-6 space-y-6 shadow-2xl">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-zinc-800 pb-4">
+          <div>
+            <p class="text-xs font-black uppercase tracking-widest text-sky-400">Rival Showdown • ${CONFIG.rival.name}</p>
+            <h1 class="text-3xl font-black">💼 Hire or Fire: Interview Showdown</h1>
+          </div>
+          <div class="text-right text-xs font-bold">
+            <p class="text-emerald-400">Wins: ${stats.wins} • <span class="text-red-400">Losses: ${stats.losses}</span></p>
+            ${stats.hiredUnlocked ? '<span class="inline-block mt-1 px-2 py-0.5 rounded bg-amber-500/20 border border-amber-400 text-amber-300">👑 CEO Reward Unlocked</span>' : '<span class="text-zinc-400">Win to unlock CEO Crown!</span>'}
+          </div>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-4 items-center rounded-xl bg-black/60 border border-zinc-800 p-4">
+          <div class="flex items-center gap-3">
+            <div class="w-16 h-16 rounded-full bg-red-800 border-2 border-amber-300 flex items-center justify-center text-3xl">🪙</div>
+            <div>
+              <p class="text-xs uppercase font-bold text-red-400">Candidate (You)</p>
+              <p class="text-lg font-black">Chippy the Pit Boss</p>
+              <p class="text-xs text-zinc-400">Fest Casino Night</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="rival-stage" style="width:64px;height:64px"><div class="rival-3d"><img alt="Sir Ledger" class="w-12 h-12" src="data:image/svg+xml,${rivalSvg}" /></div></div>
+            <div>
+              <p class="text-xs uppercase font-bold text-sky-400">Interviewer (Rival)</p>
+              <p class="text-lg font-black">${CONFIG.rival.mascotName}</p>
+              <p class="text-xs text-zinc-400">${CONFIG.rival.name} — ${CONFIG.rival.tagline}</p>
+            </div>
+          </div>
+        </div>
+        <div class="space-y-2">
+          <p class="text-xs font-black uppercase tracking-wider text-zinc-400">Select Difficulty</p>
+          <div class="grid grid-cols-3 gap-2">
+            ${Object.entries(DIFFICULTIES).map(([k, d]) => `
+              <button data-iv-diff="${k}" class="rounded-xl border p-3 text-left transition ${st.difficulty === k ? 'border-sky-400 bg-sky-950/60 text-white' : 'border-zinc-800 bg-zinc-950 text-zinc-400'}">
+                <p class="font-black text-sm">${d.label}</p>
+                <p class="text-[11px] mt-0.5">${d.desc}</p>
+              </button>`).join('')}
+          </div>
+        </div>
+        <button id="iv-start-btn" class="w-full rounded-xl bg-gradient-to-r from-red-600 to-sky-600 hover:brightness-110 py-3.5 font-black text-lg shadow-lg">
+          Walk Into the Interview →
+        </button>
+      </div>`;
+  }
+
+  if (st.phase === 'won' || st.phase === 'lost') {
+    const won = st.phase === 'won';
+    return `
+      <div class="max-w-xl mx-auto rounded-2xl border ${won ? 'border-emerald-500 bg-emerald-950/25' : 'border-red-600 bg-red-950/25'} p-7 text-center space-y-5 shadow-2xl pop-in">
+        <div class="text-5xl">${won ? '🎉👑' : '📄😬'}</div>
+        <h1 class="text-3xl sm:text-4xl font-black">${won ? "YOU'RE HIRED!" : "We'll get back to you…"}</h1>
+        <p class="text-sm text-zinc-300">
+          ${won
+            ? `Sir Ledger’s patience hit 0! ${CONFIG.rival.name} surrendered the corner office. Chippy unlocked the 👑 CEO Crown & Employee of the Month badge across the entire casino!`
+            : `Chippy’s confidence hit 0! Sir Ledger filed your resume under "Too Fun for Corporate." Shake it off and demand a rematch!`}
+        </p>
+        <div class="flex justify-center gap-6 text-sm font-black">
+          <span class="text-emerald-400">Wins: ${stats.wins}</span>
+          <span class="text-red-400">Losses: ${stats.losses}</span>
+        </div>
+        <div class="flex flex-wrap justify-center gap-3 pt-2">
+          <button id="iv-rematch-btn" class="px-6 py-3 rounded-xl bg-red-600 hover:bg-red-500 font-black">🔄 Rematch</button>
+          <button data-nav="games" class="px-6 py-3 rounded-xl border border-zinc-600 hover:border-red-500 font-bold">Back to Casino</button>
+        </div>
+      </div>`;
+  }
+
+  const superReady = st.wittyTotal >= 2 && !st.superUsed;
+  return `
+    <div class="max-w-3xl mx-auto space-y-4">
+      <!-- Top Meters -->
+      <div class="grid sm:grid-cols-2 gap-4">
+        <div class="rounded-xl border border-red-800/70 bg-zinc-900 p-4 space-y-2 ${st.hitTarget === 'confidence' ? 'meter-hit' : ''}">
+          <div class="flex items-center justify-between text-xs font-black">
+            <span>🪙 CHIPPY CONFIDENCE</span>
+            <span class="px-2 py-0.5 rounded border ${mood.color}">${mood.label} • ${st.confidence}/100</span>
+          </div>
+          <div class="h-3.5 rounded-full bg-black overflow-hidden border border-zinc-700">
+            <div class="h-full bg-gradient-to-r from-red-600 to-amber-400 transition-all duration-300" style="width:${st.confidence}%"></div>
+          </div>
+        </div>
+        <div class="rounded-xl border border-sky-700/70 bg-zinc-900 p-4 space-y-2 ${st.hitTarget === 'patience' ? 'meter-hit' : ''}">
+          <div class="flex items-center justify-between text-xs font-black">
+            <span class="text-sky-300">🧐 SIR LEDGER PATIENCE</span>
+            <span class="text-sky-200">${st.patience}/100</span>
+          </div>
+          <div class="h-3.5 rounded-full bg-black overflow-hidden border border-zinc-700">
+            <div class="h-full bg-gradient-to-r from-sky-500 to-cyan-300 transition-all duration-300" style="width:${st.patience}%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Arena Stage -->
+      <div class="rounded-2xl border border-sky-800/60 bg-zinc-900/95 p-5 sm:p-6 space-y-5 shadow-2xl">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="rival-stage" style="width:68px;height:68px"><div class="rival-3d"><img alt="Sir Ledger" class="w-12 h-12" src="data:image/svg+xml,${rivalSvg}" /></div></div>
+            <div>
+              <p class="text-xs font-black uppercase text-sky-400">${CONFIG.rival.mascotName} • ${CONFIG.rival.name}</p>
+              <p class="text-xs text-zinc-400">Round ${st.roundIdx + 1} • Witty Streak: <strong class="text-amber-300">${st.wittyStreak}/3</strong></p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-xs uppercase font-bold text-zinc-400">Timer:</span>
+            <span id="iv-timer" class="text-2xl font-black tabular-nums ${st.timeLeft <= 3 ? 'text-red-400' : 'text-[#f5f0e1]'}">${st.timeLeft}s</span>
+          </div>
+        </div>
+
+        <div class="rounded-xl border border-sky-700/50 bg-slate-950/90 p-4 min-h-[76px]">
+          <p id="iv-question-text" class="text-base sm:text-lg font-extrabold text-sky-100 leading-snug">${st.typedText}</p>
+        </div>
+
+        <div class="rounded-lg bg-black/70 border border-zinc-800 px-4 py-2.5 text-xs sm:text-sm font-bold text-amber-200">
+          ${st.reaction}
+        </div>
+
+        <div class="space-y-2.5">
+          ${st.currentReplies.map((r, i) => `
+            <button data-iv-reply="${i}" ${st.locked ? 'disabled' : ''} class="w-full text-left rounded-xl border border-zinc-700 hover:border-red-500 hover:bg-zinc-800/90 disabled:opacity-50 bg-zinc-950 px-4 py-3 text-sm font-bold transition">
+              <span class="inline-block w-6 text-red-400 font-black">${i + 1}.</span> ${r.text}
+            </button>`).join('')}
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-zinc-800">
+          <button id="iv-super-btn" ${!superReady || st.locked ? 'disabled' : ''} class="px-4 py-2 rounded-lg font-black text-xs sm:text-sm transition ${superReady ? 'bg-amber-500 text-black hover:bg-amber-400 animate-pulse' : 'bg-zinc-800 text-zinc-500'}">
+            ${st.superUsed ? '🌟 Counter-Question Used' : superReady ? '🌟 SUPER: Fire Counter-Question (-35 Patience!)' : `🔒 Super Counter-Question (${Math.min(st.wittyTotal, 2)}/2 witty hits)`}
+          </button>
+          <span class="text-xs text-zinc-400">Record: ${stats.wins}W – ${stats.losses}L</span>
+        </div>
+      </div>
+    </div>`;
+}
+
+// Initial boot
+if (CasinoService.getCurrentPlayer()) State.view = 'games';
+render();
+Mascot.init();
+Interview.syncRewardBadges();
+</script>
+</body>
+</html>
