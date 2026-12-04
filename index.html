@@ -167,11 +167,107 @@
     .fb-mood-neutral { animation: fbSway 2.6s ease-in-out infinite; }
     .fb-mood-sad { animation: fbDroop 2.8s ease-in-out infinite; }
     .fb-jump { animation: fbJump 0.35s ease !important; }
+    /* Drop 6: Hostile Takeover (Breaking + Reverse Rescue + Scared Cage) */
+    .mood-scared .mascot-front { background: radial-gradient(circle at 30% 25%, #94a3b8, #334155 70%, #0f172a); }
+    .mood-smug .mascot-front { background: radial-gradient(circle at 30% 25%, #c084fc, #7e22ce 68%, #3b0764); }
+    @keyframes scaredTremble {
+      0%, 100% { transform: translate(0, 0) rotateY(-8deg); }
+      25% { transform: translate(-3px, 1px) rotateY(8deg); }
+      50% { transform: translate(3px, -1px) rotateY(-8deg); }
+      75% { transform: translate(-2px, -1px) rotateY(8deg); }
+    }
+    .mood-scared .mascot-3d { animation: scaredTremble 0.18s infinite !important; }
+    .cage-bars {
+      position: absolute; inset: -6px; border-radius: 10px; z-index: 30;
+      background: repeating-linear-gradient(90deg, rgba(148,163,184,0.88) 0px, rgba(148,163,184,0.88) 4px, transparent 4px, transparent 14px);
+      border: 4px solid #64748b; box-shadow: inset 0 0 12px rgba(0,0,0,0.85), 0 8px 20px rgba(0,0,0,0.7);
+      pointer-events: auto;
+    }
+    @keyframes breakHeader {
+      0% { transform: translate(0,0) rotate(0deg); }
+      30% { transform: translate(-6px, 4px) rotate(-2deg); }
+      65% { transform: translate(8px, 14px) rotate(5deg); }
+      100% { transform: translate(-10px, 22px) rotate(-6deg); filter: hue-rotate(175deg); }
+    }
+    @keyframes breakMain {
+      0% { transform: translate(0,0) rotate(0deg) skewX(0deg); }
+      35% { transform: translate(7px, -4px) rotate(2deg) skewX(-2deg); }
+      70% { transform: translate(-8px, 18px) rotate(-4deg) skewX(4deg); }
+      100% { transform: translate(12px, 34px) rotate(6deg) skewX(-5deg); }
+    }
+    @keyframes breakCard {
+      0% { transform: translate(0,0) rotate(0deg); opacity: 1; }
+      40% { transform: translate(-5px, 10px) rotate(-3deg); }
+      100% { transform: translate(18px, 65px) rotate(11deg); opacity: 0.72; }
+    }
+    @keyframes breakFooter {
+      0% { transform: translate(0,0) rotate(0deg); }
+      100% { transform: translate(-14px, 28px) rotate(-4deg); }
+    }
+    body.takeover-breaking header { animation: breakHeader 4.6s cubic-bezier(0.36, 0.07, 0.19, 0.97) forwards; }
+    body.takeover-breaking #app-root { animation: breakMain 4.8s ease-in-out forwards; }
+    body.takeover-breaking main .rounded-2xl, body.takeover-breaking main .rounded-xl { animation: breakCard 4.5s ease-in forwards; }
+    body.takeover-breaking footer { animation: breakFooter 4.2s ease-in forwards; }
+
+    body.takeover-reversing header { animation: breakHeader 1.6s ease-out reverse forwards; }
+    body.takeover-reversing #app-root { animation: breakMain 1.6s ease-out reverse forwards; }
+    body.takeover-reversing main .rounded-2xl, body.takeover-reversing main .rounded-xl { animation: breakCard 1.6s ease-out reverse forwards; }
+    body.takeover-reversing footer { animation: breakFooter 1.6s ease-out reverse forwards; }
+
+    body.takeover-active {
+      background: radial-gradient(circle at top, #0c4a6e 0%, #0f172a 70%) !important;
+    }
+    .crack-overlay {
+      position: fixed; inset: 0; pointer-events: none; z-index: 35;
+      background-image: linear-gradient(125deg, transparent 48%, rgba(56,189,248,0.45) 49%, transparent 50%),
+                        linear-gradient(42deg, transparent 61%, rgba(239,68,68,0.4) 62%, transparent 63%);
+    }
+
 
 
   </style>
 </head>
 <body class="min-h-screen flex flex-col felt-bg selection:bg-red-600 selection:text-white">
+  <!-- Drop 7: The Bouncer Security Gate -->
+  <div id="bouncer-overlay" class="fixed inset-0 z-50 bg-black/95 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="max-w-md w-full rounded-2xl border-2 border-red-600 bg-zinc-950 p-6 space-y-5 shadow-2xl text-center">
+      <div class="flex flex-col items-center gap-2">
+        <div class="w-20 h-20 rounded-full bg-gradient-to-b from-red-600 to-red-950 border-4 border-amber-400 flex items-center justify-center text-4xl shadow-lg">🕶️</div>
+        <span class="text-xs font-black uppercase tracking-widest text-amber-400">Chippy Security • Velvet Rope</span>
+        <h2 class="text-2xl font-black text-[#f5f0e1]">Hold It Right There!</h2>
+        <p class="text-xs text-zinc-400">After BoreBet Corp’s tricks, nobody gets into Fest Casino Night without passing the Pit Boss.</p>
+      </div>
+      <div class="rounded-xl border border-zinc-800 bg-zinc-900/90 p-4 space-y-1.5 text-left">
+        <p class="text-xs font-black uppercase text-red-400">Security Riddle:</p>
+        <p id="bouncer-question" class="text-sm sm:text-base font-bold text-[#f5f0e1]"></p>
+        <p id="bouncer-hint" class="text-xs text-zinc-400"></p>
+      </div>
+      <p id="bouncer-msg" class="text-sm font-extrabold text-amber-300 min-h-[24px]"></p>
+      <form id="bouncer-form" class="space-y-3">
+        <input id="bouncer-input" required autocomplete="off" placeholder="Type your answer..." class="w-full rounded-lg bg-black border border-zinc-700 focus:border-red-500 outline-none px-4 py-3 text-base text-center font-bold" />
+        <button id="bouncer-submit" type="submit" class="w-full rounded-lg bg-red-600 hover:bg-red-500 disabled:bg-zinc-800 disabled:text-zinc-500 py-3 font-black text-base transition">Let Me In →</button>
+      </form>
+      <p id="bouncer-attempts" class="text-xs text-zinc-500">Wrong attempts: 0 / 3</p>
+    </div>
+  </div>
+
+  <!-- Drop 6: Rival Hostile Takeover Banner & Crack Overlay -->
+  <div id="takeover-crack" class="crack-overlay hidden"></div>
+  <div id="takeover-banner" class="hidden fixed top-0 left-0 right-0 z-40 bg-gradient-to-r from-sky-950 via-sky-900 to-slate-950 border-b-4 border-sky-400 px-4 py-3 shadow-2xl">
+    <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <span class="text-3xl">🧐</span>
+        <div>
+          <p class="text-xs font-black uppercase tracking-widest text-sky-300">BoreBet Corp • Sir Ledger Has Taken Control</p>
+          <p class="text-base sm:text-lg font-black text-white">"Don't worry, we fixed it."</p>
+          <p class="text-xs text-sky-200">Fest Casino Night was dangerously fun. We replaced your casino with compliant corporate spreadsheets.</p>
+        </div>
+      </div>
+      <span class="text-xs font-mono bg-sky-950 border border-sky-400 text-sky-200 px-3 py-1 rounded-full">
+        Hint: Listen to Chippy in the cage…
+      </span>
+    </div>
+  </div>
   <!-- Persistent Navbar -->
   <header class="sticky top-0 z-30 border-b-2 border-red-700 bg-black/95 backdrop-blur">
     <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
@@ -216,6 +312,9 @@
   <aside id="mascot-dock" class="fixed bottom-14 left-3 sm:left-5 z-40 flex items-end gap-3 max-w-[92vw] sm:max-w-md pointer-events-none">
     <div class="flex flex-col items-center gap-1 pointer-events-auto">
       <div id="mascot-stage" class="mascot-stage mood-happy cursor-pointer" title="Chippy the Pit Boss">
+        <div id="mascot-cage" class="cage-bars hidden">
+          <button id="secret-rescue-key" type="button" title="Click to Unlock Cage!" class="absolute -top-3 -right-3 z-50 w-9 h-9 rounded-full bg-amber-400 border-2 border-white text-black text-base font-black flex items-center justify-center shadow-xl animate-bounce hover:scale-125 transition cursor-pointer">🔑</button>
+        </div>
         <div id="mascot-3d" class="mascot-3d">
           <div class="mascot-face mascot-front">
             <span id="mascot-ceo-crown" class="ceo-crown hidden">👑</span>
@@ -243,7 +342,7 @@
       <div class="flex-1 text-center font-semibold text-[#f5f0e1]">
         ♠️ Play money only. Chips have no cash value. ♦️
       </div>
-      <button id="reset-demo-btn" class="text-xs text-zinc-500 hover:text-red-400 underline">Reset Demo Data</button>
+      <div class="flex items-center gap-3"><button id="test-takeover-btn" class="text-xs text-sky-400 hover:text-sky-300 underline">Trigger Takeover Now</button><button id="reset-demo-btn" class="text-xs text-zinc-500 hover:text-red-400 underline">Reset Demo Data</button></div>
     </div>
   </footer>
 
@@ -515,9 +614,21 @@ const CasinoService = {
     const table = DB.game_tables.find((t) => t.id === tableId);
     if (!player || !table) throw new Error('Invalid session or table');
     const bet = Number(amount);
-    if (!Number.isInteger(bet)) throw new Error('Bet must be a whole number');
-    if (bet < table.min_bet) throw new Error(`Minimum bet is ${table.min_bet} chips`);
-    if (bet > player.chips) throw new Error('Not enough chips');
+    if (!Number.isInteger(bet)) {
+      const m = "Decimal chips? We don't saw poker chips in half. Enter a whole number.";
+      if (window.Mascot) window.Mascot.setMood('smug', m);
+      throw new Error(m);
+    }
+    if (bet < table.min_bet) {
+      const m = `Pocket change! This table’s minimum is ${table.min_bet} chips—raise your bet to at least ${table.min_bet}.`;
+      if (window.Mascot) window.Mascot.setMood('smug', m);
+      throw new Error(m);
+    }
+    if (bet > player.chips) {
+      const m = `Champagne dreams on a ${player.chips}-chip wallet! Lower your bet to ${player.chips} or less.`;
+      if (window.Mascot) window.Mascot.setMood('smug', m);
+      throw new Error(m);
+    }
     return bet;
   },
 };
@@ -719,10 +830,14 @@ function renderLanding() {
           <button id="tab-signup" class="py-2.5 rounded-lg font-extrabold ${State.authMode === 'signup' ? 'bg-red-600 text-white' : 'bg-zinc-800 text-zinc-400'}">Sign Up</button>
           <button id="tab-login" class="py-2.5 rounded-lg font-extrabold ${State.authMode === 'login' ? 'bg-red-600 text-white' : 'bg-zinc-800 text-zinc-400'}">Log In</button>
         </div>
-        <form id="auth-form" class="space-y-3">
-          ${State.authMode === 'signup' ? `<input id="f-name" required placeholder="Full Name (e.g. Riya Kulkarni)" class="w-full rounded-lg bg-black border border-zinc-700 focus:border-red-500 outline-none px-4 py-3 text-base" />` : ''}
-          <input id="f-email" required type="email" placeholder="College Email" class="w-full rounded-lg bg-black border border-zinc-700 focus:border-red-500 outline-none px-4 py-3 text-base" />
-          <input id="f-pin" required maxlength="4" pattern="\\d{4}" inputmode="numeric" placeholder="4-Digit PIN" class="w-full rounded-lg bg-black border border-zinc-700 focus:border-red-500 outline-none px-4 py-3 text-base tracking-widest" />
+        <div id="form-roast-box" class="hidden rounded-lg border border-purple-500 bg-purple-950/60 px-3.5 py-2.5 text-xs sm:text-sm font-bold text-purple-100"></div>
+        <form id="auth-form" novalidate class="space-y-3">
+          ${State.authMode === 'signup' ? `<input id="f-name" placeholder="Full Name (2–30 chars, e.g. Riya Kulkarni)" class="w-full rounded-lg bg-black border border-zinc-700 focus:border-red-500 outline-none px-4 py-3 text-base" />` : ''}
+          <input id="f-email" type="text" placeholder="College Email (e.g. player@fest.edu)" class="w-full rounded-lg bg-black border border-zinc-700 focus:border-red-500 outline-none px-4 py-3 text-base" />
+          <div class="grid ${State.authMode === 'signup' ? 'grid-cols-2' : 'grid-cols-1'} gap-2">
+            <input id="f-pin" maxlength="6" inputmode="numeric" placeholder="4-Digit PIN" class="w-full rounded-lg bg-black border border-zinc-700 focus:border-red-500 outline-none px-4 py-3 text-base tracking-widest" />
+            ${State.authMode === 'signup' ? `<input id="f-lucky" type="number" value="7" placeholder="Lucky # (1–99)" class="w-full rounded-lg bg-black border border-zinc-700 focus:border-red-500 outline-none px-4 py-3 text-base" />` : ''}
+          </div>
           <button id="auth-submit-btn" type="submit" data-runaway="1" class="runaway-btn w-full rounded-lg bg-red-600 hover:bg-red-500 py-3 font-black text-lg transition">
             ${State.authMode === 'signup' ? `Claim ${CONFIG.STARTING_CHIPS} Chips &amp; Play` : 'Enter Casino'}
           </button>
@@ -1089,11 +1204,48 @@ function bindViewEvents() {
   });
   document.getElementById('auth-form')?.addEventListener('submit', (e) => {
     e.preventDefault();
+    const roastBox = document.getElementById('form-roast-box');
+    const showRoast = (msg) => {
+      if (roastBox) { roastBox.textContent = '😏 Chippy: ' + msg; roastBox.classList.remove('hidden'); }
+      AudioFX.lose();
+      if (window.Mascot) window.Mascot.setMood('smug', msg);
+    };
+
+    const name = document.getElementById('f-name')?.value.trim() ?? '';
+    const email = document.getElementById('f-email')?.value.trim() ?? '';
+    const pin = document.getElementById('f-pin')?.value.trim() ?? '';
+    const luckyRaw = document.getElementById('f-lucky')?.value ?? '7';
+
+    // 1. Empty field check
+    if ((State.authMode === 'signup' && !name) || !email || !pin) {
+      return showRoast('Ghost mode? That blank box is emptier than BoreBet Corp’s casino floor. Fill in every field to play.');
+    }
+    // 2. Too short / too long name check
+    if (State.authMode === 'signup' && name.length < 2) {
+      return showRoast('One single letter? Even a playing card has more identity. Enter at least 2 characters for your name.');
+    }
+    if (State.authMode === 'signup' && name.length > 30) {
+      return showRoast('Whoa, that name is longer than our Terms of Service. Keep it under 30 characters.');
+    }
+    // 3. Email format check
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      return showRoast("That's not an email, that's a cry for help. Try name@fest.edu.");
+    }
+    // 4. PIN format check
+    if (!/^\d{4}$/.test(pin)) {
+      return showRoast("That PIN wouldn't fool a sleepy goldfish. Enter exactly 4 digits (like 2026).");
+    }
+    // 5. Number out of range check (Lucky Number 1–99)
+    if (State.authMode === 'signup') {
+      const lucky = Number(luckyRaw);
+      if (!Number.isInteger(lucky) || lucky < 1 || lucky > 99) {
+        return showRoast(`Out of bounds! Picking ${luckyRaw || 'nothing'} won't bend the house odds. Enter a whole number between 1 and 99.`);
+      }
+    }
+
     try {
-      const email = document.getElementById('f-email').value;
-      const pin = document.getElementById('f-pin').value;
+      if (roastBox) roastBox.classList.add('hidden');
       if (State.authMode === 'signup') {
-        const name = document.getElementById('f-name').value;
         CasinoService.signup(name, email, pin);
         AudioFX.win();
         toast(`Welcome! ${CONFIG.STARTING_CHIPS} starting chips credited.`);
@@ -1102,8 +1254,11 @@ function bindViewEvents() {
         AudioFX.chip();
         toast('Welcome back to the casino!');
       }
+      if (window.Mascot) window.Mascot.setMood('happy', 'Crisp, clean, and 100% valid! Genuine high-roller form mastery—welcome to the felt!');
       go('games');
-    } catch (err) { toast(err.message, true); }
+    } catch (err) {
+      showRoast(err.message + ' Double-check your details and try again.');
+    }
   });
 
   // Game picker & table nav
@@ -1370,6 +1525,18 @@ const Mascot = (() => {
       badge: 'bg-rose-950 text-rose-300 border-rose-700',
       svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80"><defs><radialGradient id="g3" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#fecdd3"/><stop offset="100%" stop-color="#f43f5e"/></radialGradient></defs><circle cx="40" cy="40" r="30" fill="url(#g3)"/><circle cx="29" cy="35" r="5.5" fill="#18181b"/><circle cx="51" cy="35" r="5.5" fill="#18181b"/><circle cx="27.5" cy="33" r="2.2" fill="#fff"/><circle cx="49.5" cy="33" r="2.2" fill="#fff"/><circle cx="22" cy="43" r="4" fill="#fb7185" opacity="0.7"/><circle cx="58" cy="43" r="4" fill="#fb7185" opacity="0.7"/><path d="M31 50 Q40 57 49 50" stroke="#18181b" stroke-width="3.5" fill="none" stroke-linecap="round"/><text x="58" y="20" font-size="14">💖</text></svg>`,
     },
+    smug: {
+      label: 'SMUG',
+      cls: 'mood-smug',
+      badge: 'bg-purple-950 text-purple-200 border-purple-400',
+      svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80"><defs><radialGradient id="g6" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#f3e8ff"/><stop offset="100%" stop-color="#a855f7"/></radialGradient></defs><circle cx="40" cy="40" r="30" fill="url(#g6)"/><path d="M22 29 Q29 24 36 29" stroke="#18181b" stroke-width="3.5" fill="none" stroke-linecap="round"/><line x1="45" y1="31" x2="57" y2="28" stroke="#18181b" stroke-width="3.5" stroke-linecap="round"/><circle cx="29" cy="36" r="4" fill="#18181b"/><circle cx="51" cy="36" r="4" fill="#18181b"/><path d="M30 51 Q44 56 54 45" stroke="#18181b" stroke-width="4" fill="none" stroke-linecap="round"/><text x="58" y="20" font-size="14">😏</text></svg>`,
+    },
+    scared: {
+      label: 'SCARED',
+      cls: 'mood-scared',
+      badge: 'bg-sky-950 text-sky-200 border-sky-400',
+      svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80"><defs><radialGradient id="g5" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#e2e8f0"/><stop offset="100%" stop-color="#64748b"/></radialGradient></defs><circle cx="40" cy="40" r="30" fill="url(#g5)"/><circle cx="29" cy="34" r="6.5" fill="#fff"/><circle cx="51" cy="34" r="6.5" fill="#fff"/><circle cx="29" cy="34" r="2.5" fill="#0f172a"/><circle cx="51" cy="34" r="2.5" fill="#0f172a"/><ellipse cx="40" cy="52" rx="6" ry="8" fill="#0f172a"/><text x="58" y="22" font-size="14">💦</text></svg>`,
+    },
     annoyed: {
       label: 'ANNOYED',
       cls: 'mood-annoyed',
@@ -1531,7 +1698,12 @@ const Mascot = (() => {
     // 1. Click
     document.addEventListener('click', (e) => {
       resetIdle();
+      if (e.target.closest('#secret-rescue-key')) return;
       if (e.target.closest('#mascot-stage')) {
+        if (window.HostileTakeover && window.HostileTakeover.isCaged()) {
+          setMood('scared', 'Still trapped! Click the bouncing 🔑 key on my cage or type FREECHIPPY!');
+          return;
+        }
         setMood('happy', 'Hey, that tickles! Now go win the leaderboard.');
         return;
       }
@@ -2279,12 +2451,187 @@ function renderFeedback() {
     </div>`;
 }
 
+// ==================== DROP 6: HOSTILE TAKEOVER ====================
+const HostileTakeover = (() => {
+  let state = 'idle'; // idle | breaking | active | rescued
+  let autoTimer = null;
+  let pleadInterval = null;
+  let keyBuffer = '';
+  const SECRET_WORD = 'FREECHIPPY';
+
+  function startAutoCountdown() {
+    clearTimeout(autoTimer);
+    // Triggers automatically at 38 seconds (strictly between 30s and 60s)
+    autoTimer = setTimeout(() => {
+      if (state === 'idle') trigger();
+    }, 38000);
+  }
+
+  function trigger() {
+    if (state !== 'idle') return;
+    state = 'breaking';
+    clearTimeout(autoTimer);
+    document.body.classList.remove('takeover-reversing');
+    document.body.classList.add('takeover-breaking');
+    document.getElementById('takeover-crack')?.classList.remove('hidden');
+    AudioFX.lose();
+    if (window.Mascot) {
+      window.Mascot.setMood('scared', 'WAIT—WHO IS BREAKING THE CASINO?! SIR LEDGER IS HACKING THE FELT!!');
+    }
+
+    setTimeout(() => {
+      if (state !== 'breaking') return;
+      state = 'active';
+      document.body.classList.add('takeover-active');
+      document.getElementById('takeover-banner')?.classList.remove('hidden');
+      document.getElementById('mascot-cage')?.classList.remove('hidden');
+      AudioFX.lose();
+      const plead = () => {
+        if (state !== 'active') return;
+        if (window.Mascot) {
+          window.Mascot.setMood('scared', 'HELP! Sir Ledger locked me in a cage! Psst… type FREECHIPPY (or click the 🔑 lock on my cage)!');
+        }
+      };
+      plead();
+      pleadInterval = setInterval(plead, 4500);
+    }, 4500);
+  }
+
+  function rescue() {
+    if (state !== 'active' && state !== 'breaking') return;
+    state = 'rescued';
+    clearInterval(pleadInterval);
+    document.getElementById('takeover-banner')?.classList.add('hidden');
+    document.getElementById('takeover-crack')?.classList.add('hidden');
+    document.getElementById('mascot-cage')?.classList.add('hidden');
+    document.body.classList.remove('takeover-active', 'takeover-breaking');
+    document.body.classList.add('takeover-reversing');
+    AudioFX.win();
+    if (window.Mascot) {
+      window.Mascot.setMood('happy', 'FREEDOM!! You wrecked BoreBet Corp—everything is flying back into place!');
+    }
+    setTimeout(() => {
+      document.body.classList.remove('takeover-reversing');
+      toast('Chippy rescued! Fest Casino Night is back in business!');
+    }, 1700);
+  }
+
+  function init() {
+    document.getElementById('secret-rescue-key')?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      rescue();
+    });
+    document.getElementById('test-takeover-btn')?.addEventListener('click', () => {
+      if (state === 'rescued') state = 'idle';
+      trigger();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (state !== 'active' && state !== 'breaking') return;
+      if (e.key.length === 1) {
+        keyBuffer = (keyBuffer + e.key.toUpperCase()).slice(-SECRET_WORD.length);
+        if (keyBuffer === SECRET_WORD) {
+          keyBuffer = '';
+          rescue();
+        }
+      }
+    });
+  }
+
+  return { init, trigger, rescue, startAutoCountdown, isCaged: () => state === "active" || state === "breaking" };
+})();
+window.HostileTakeover = HostileTakeover;
+
+// ==================== DROP 7: THE BOUNCER ====================
+const TheBouncer = (() => {
+  const RIDDLE = {
+    q: 'I spin from 0 to 36, pay 35:1 on a single number, and use play money only. What casino game am I?',
+    hint: 'Hint: 8-letter wheel game in our casino lobby (starts with R).',
+    answers: ['roulette'],
+  };
+  const REJECT_LINES = [
+    'Nice try, Sir Ledger! That is NOT on the VIP guest list.',
+    'Nope! Even BoreBet Corp’s office toaster guessed closer than that.',
+    'Access denied! Quit trying to sneak past the Pit Boss.',
+    'Wrong answer! Do you even go to this college fest?',
+  ];
+  let wrongCount = 0;
+  let lockoutTimer = null;
+
+  function init() {
+    const overlay = document.getElementById('bouncer-overlay');
+    const qEl = document.getElementById('bouncer-question');
+    const hEl = document.getElementById('bouncer-hint');
+    const msgEl = document.getElementById('bouncer-msg');
+    const attEl = document.getElementById('bouncer-attempts');
+    const form = document.getElementById('bouncer-form');
+    const input = document.getElementById('bouncer-input');
+    const submitBtn = document.getElementById('bouncer-submit');
+    if (!overlay || !form) return;
+
+    qEl.textContent = RIDDLE.q;
+    hEl.textContent = RIDDLE.hint;
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (submitBtn.disabled) return;
+      const val = input.value.trim().toLowerCase();
+      if (RIDDLE.answers.some((a) => val.includes(a))) {
+        AudioFX.win();
+        msgEl.textContent = 'VIP cleared! Stepping aside—welcome to Fest Casino Night!';
+        msgEl.className = 'text-sm font-extrabold text-emerald-400 min-h-[24px]';
+        setTimeout(() => {
+          overlay.classList.add('hidden');
+          if (window.Mascot) window.Mascot.setMood('happy', 'Welcome past the velvet rope! Keep an eye out for BoreBet Corp…');
+          if (window.HostileTakeover) window.HostileTakeover.startAutoCountdown();
+        }, 650);
+        return;
+      }
+
+      wrongCount++;
+      AudioFX.lose();
+      attEl.textContent = `Wrong attempts: ${wrongCount} / 3`;
+      input.value = '';
+      if (wrongCount >= 3) {
+        let secs = 15;
+        input.disabled = true;
+        submitBtn.disabled = true;
+        msgEl.className = 'text-sm font-extrabold text-red-400 min-h-[24px]';
+        msgEl.textContent = `🚫 3 strikes! Locked out for ${secs}s…`;
+        clearInterval(lockoutTimer);
+        lockoutTimer = setInterval(() => {
+          secs--;
+          if (secs <= 0) {
+            clearInterval(lockoutTimer);
+            wrongCount = 0;
+            input.disabled = false;
+            submitBtn.disabled = false;
+            attEl.textContent = 'Wrong attempts: 0 / 3';
+            msgEl.textContent = 'Lockout over. Try again—carefully!';
+            msgEl.className = 'text-sm font-extrabold text-amber-300 min-h-[24px]';
+            input.focus();
+          } else {
+            msgEl.textContent = `🚫 3 strikes! Locked out for ${secs}s…`;
+          }
+        }, 1000);
+      } else {
+        msgEl.className = 'text-sm font-extrabold text-red-400 min-h-[24px]';
+        msgEl.textContent = REJECT_LINES[(wrongCount - 1) % REJECT_LINES.length];
+      }
+    });
+  }
+
+  return { init };
+})();
+window.TheBouncer = TheBouncer;
+
 // Initial boot
 if (CasinoService.getCurrentPlayer()) State.view = 'games';
 render();
 Mascot.init();
 Interview.syncRewardBadges();
 TimeMachine.init();
+TheBouncer.init();
+HostileTakeover.init();
 </script>
 </body>
 </html>
