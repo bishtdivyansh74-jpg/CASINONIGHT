@@ -1,5 +1,5 @@
 # Fest Casino Night — Syntax & Stakes 2.0 (All 8 Drops Complete)
-
+- **Password : roulette
 > **Play money only. Chips have no cash value.**
 
 ## Complete Platform & 8-Drop Checklist
