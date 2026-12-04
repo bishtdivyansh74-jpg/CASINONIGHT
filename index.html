@@ -86,6 +86,88 @@
       animation: mascotFloat 3.5s ease-in-out infinite reverse;
     }
     .ceo-crown { position: absolute; top: -18px; left: 50%; transform: translateX(-50%) translateZ(20px); font-size: 22px; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.8)); }
+    /* Drop 4: Time Machine Eras (1999, 2010, 2077) */
+    #era-1999-banner { display: none; }
+    .era-2010-badge { display: none; }
+
+    /* ERA 1999: GeoCities / Win95 Pixel Retro */
+    body.era-1999 {
+      font-family: "Comic Sans MS", "Times New Roman", serif !important;
+      background-color: #000080 !important;
+      background-image: radial-gradient(#ffff00 1px, transparent 1px), radial-gradient(#00ffff 1px, #000080 1px) !important;
+      background-size: 24px 24px !important;
+      background-position: 0 0, 12px 12px !important;
+      color: #ffff99 !important;
+    }
+    body.era-1999 #era-1999-banner { display: flex; }
+    body.era-1999 header, body.era-1999 footer { background: #c0c0c0 !important; color: #000 !important; border-color: #ffffff !important; border-style: outset !important; border-width: 3px !important; }
+    body.era-1999 header button, body.era-1999 header span { color: #000 !important; }
+    body.era-1999 main .rounded-2xl, body.era-1999 main .rounded-xl {
+      background: #c0c0c0 !important; color: #000 !important; border-radius: 0 !important;
+      border: 3px outset #ffffff !important; box-shadow: 4px 4px 0 #000 !important;
+    }
+    body.era-1999 main p, body.era-1999 main h1, body.era-1999 main h2, body.era-1999 main span, body.era-1999 main label { color: #000080 !important; }
+    body.era-1999 main button { border-radius: 0 !important; border: 3px outset #fff !important; background: #d4d0c8 !important; color: #000 !important; }
+    body.era-1999 main input { border-radius: 0 !important; background: #fff !important; color: #000 !important; border: 2px inset #808080 !important; }
+    body.era-1999 .mascot-face { border-radius: 2px !important; border: 4px solid #ffff00 !important; image-rendering: pixelated; filter: contrast(1.35) saturate(1.3); }
+    body.era-1999 .mascot-face img { image-rendering: pixelated; }
+    body.era-1999 .iv-office { background: #008080 !important; border: 4px ridge #fff !important; }
+    @keyframes blink99 { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0.25; } }
+    .blink-99 { animation: blink99 1s steps(1) infinite; }
+
+    /* ERA 2010: Web 2.0 Glossy Gradients & Drop Shadows */
+    body.era-2010 {
+      background: linear-gradient(180deg, #1e3a5f 0%, #0f172a 100%) !important;
+      color: #f8fafc !important;
+    }
+    body.era-2010 .era-2010-badge { display: inline-flex; }
+    body.era-2010 header { background: linear-gradient(180deg, #4b5563 0%, #1f2937 50%, #111827 51%, #1f2937 100%) !important; box-shadow: 0 6px 18px rgba(0,0,0,0.6); }
+    body.era-2010 main .rounded-2xl, body.era-2010 main .rounded-xl {
+      background: linear-gradient(180deg, #334155 0%, #1e293b 100%) !important;
+      border: 1px solid rgba(255,255,255,0.28) !important;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.35) !important;
+    }
+    body.era-2010 main button:not([disabled]) {
+      background-image: linear-gradient(180deg, rgba(255,255,255,0.38) 0%, rgba(255,255,255,0.08) 50%, rgba(0,0,0,0.12) 51%, rgba(0,0,0,0.25) 100%) !important;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.45), inset 0 1px 1px rgba(255,255,255,0.6) !important;
+      text-shadow: 0 -1px 1px rgba(0,0,0,0.5);
+    }
+    body.era-2010 .mascot-face { box-shadow: 0 14px 30px rgba(56,189,248,0.55), inset 0 14px 18px rgba(255,255,255,0.55) !important; }
+
+    /* ERA 2077: Dark Neon Cyberpunk Hologram */
+    body.era-2077 {
+      font-family: "Courier New", ui-monospace, monospace !important;
+      background: radial-gradient(circle at 20% 0%, #2e1065 0%, #030014 55%, #000000 100%) !important;
+      color: #67e8f9 !important;
+    }
+    body.era-2077 header, body.era-2077 footer { background: rgba(3,0,20,0.94) !important; border-color: #22d3ee !important; box-shadow: 0 0 18px rgba(34,211,238,0.45); }
+    body.era-2077 main .rounded-2xl, body.era-2077 main .rounded-xl {
+      background: rgba(10, 5, 30, 0.88) !important;
+      border: 1px solid #d946ef !important;
+      box-shadow: 0 0 22px rgba(217,70,239,0.28), inset 0 0 14px rgba(34,211,238,0.14) !important;
+    }
+    body.era-2077 main button:not([disabled]) { border: 1px solid #22d3ee !important; box-shadow: 0 0 12px rgba(34,211,238,0.45); text-transform: uppercase; letter-spacing: 0.04em; }
+    body.era-2077 .mascot-face {
+      background: repeating-linear-gradient(0deg, rgba(34,211,238,0.35) 0px, rgba(34,211,238,0.35) 2px, rgba(168,85,247,0.45) 2px, rgba(168,85,247,0.45) 5px) !important;
+      border: 3px solid #22d3ee !important;
+      box-shadow: 0 0 28px rgba(34,211,238,0.85), inset 0 0 16px rgba(217,70,239,0.65) !important;
+      opacity: 0.9;
+    }
+    body.era-2077 .iv-office { border-color: #22d3ee !important; box-shadow: 0 0 32px rgba(34,211,238,0.5) !important; }
+
+    /* Drop 5: Feedback Ledger animations */
+    @keyframes fbFadeSlide { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+    .fb-card { opacity: 0; animation: fbFadeSlide 0.45s ease forwards; transition: transform 0.2s ease, border-color 0.2s ease; }
+    .fb-card:hover { transform: translateY(-4px); }
+    @keyframes fbSway { 0%,100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+    @keyframes fbBounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+    @keyframes fbDroop { 0%,100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(4px) rotate(-6deg); } }
+    @keyframes fbJump { 0% { transform: scale(1); } 45% { transform: translateY(-10px) scale(1.1); } 100% { transform: scale(1); } }
+    .fb-mood-happy { animation: fbBounce 1.5s ease-in-out infinite; }
+    .fb-mood-neutral { animation: fbSway 2.6s ease-in-out infinite; }
+    .fb-mood-sad { animation: fbDroop 2.8s ease-in-out infinite; }
+    .fb-jump { animation: fbJump 0.35s ease !important; }
+
 
   </style>
 </head>
@@ -102,6 +184,14 @@
         <button data-nav="tables" class="nav-link hidden px-2.5 py-1 rounded hover:text-red-400">Tables</button>
         <button data-nav="leaderboard" class="px-2.5 py-1 rounded hover:text-red-400">🏆 Leaderboard</button>
         <button data-nav="interview" class="px-2.5 py-1 rounded bg-sky-950/80 border border-sky-500/70 text-sky-200 hover:bg-sky-900">💼 Interview</button>
+        <button data-nav="feedback" class="px-2.5 py-1 rounded bg-emerald-950/80 border border-emerald-500/70 text-emerald-200 hover:bg-emerald-900">💬 Feedback</button>
+        <div id="era-switcher" class="inline-flex items-center rounded-lg border border-zinc-700 bg-zinc-950 p-0.5 text-[11px] font-black" role="group" aria-label="Time Machine Era">
+          <button data-era="1999" class="era-btn px-2 py-1 rounded text-zinc-400 hover:text-white">1999</button>
+          <button data-era="2010" class="era-btn px-2 py-1 rounded text-zinc-400 hover:text-white">2010</button>
+          <button data-era="2077" class="era-btn px-2 py-1 rounded text-zinc-400 hover:text-white">2077</button>
+          <button data-era="now" class="era-btn px-2 py-1 rounded bg-red-600 text-white">Now</button>
+        </div>
+        <span class="era-2010-badge items-center rounded-full bg-gradient-to-b from-sky-400 to-blue-600 px-2.5 py-0.5 text-[10px] font-black text-white shadow">Web 2.0 BETA</span>
         <button id="mute-btn" class="px-2 py-1 rounded border border-zinc-700 text-xs hover:border-red-500" title="Toggle Sound">🔊 Sound</button>
         <div id="nav-user" class="hidden items-center gap-2">
           <span id="nav-chips" class="rounded-full bg-red-950 border border-red-600 px-3 py-1 text-xs sm:text-sm font-black text-[#f5f0e1]">🪙 1,000</span>
@@ -111,6 +201,10 @@
       </nav>
     </div>
   </header>
+  <div id="era-1999-banner" class="items-center justify-between gap-2 bg-yellow-300 text-blue-900 border-y-4 border-double border-red-600 px-4 py-1.5 text-xs sm:text-sm font-black">
+    <span class="blink-99">★ WELCOME TO FEST CASINO 1999! BEST VIEWED IN NETSCAPE 4.0 (800x600) ★</span>
+    <span class="bg-black text-lime-400 font-mono px-2 py-0.5 border-2 border-zinc-400">You are visitor #000042</span>
+  </div>
 
   <!-- Toast Container -->
   <div id="toast-box" class="fixed bottom-16 right-4 z-50 space-y-2 max-w-sm"></div>
@@ -973,12 +1067,14 @@ function render() {
   else if (State.view === 'play') root.innerHTML = renderPlay();
   else if (State.view === 'leaderboard') root.innerHTML = renderLeaderboard();
   else if (State.view === 'interview') root.innerHTML = renderInterview();
+  else if (State.view === 'feedback') root.innerHTML = renderFeedback();
   bindViewEvents();
 }
 
 function bindViewEvents() {
   if (window.Mascot) window.Mascot.bindRunaway();
   if (State.view === "interview" && window.Interview) window.Interview.bindEvents();
+  if (State.view === "feedback" && window.FeedbackLedger) window.FeedbackLedger.bindEvents();
   const me = CasinoService.getCurrentPlayer();
   const tableId = State.activeTableId || me?.seatedTableId;
 
@@ -1381,6 +1477,10 @@ const Mascot = (() => {
   }
 
   function react(action) {
+    if (window.TimeMachine && window.TimeMachine.getEra() !== 'now' && Math.random() < 0.65) {
+      const eLine = window.TimeMachine.pickEraLine(action);
+      if (eLine) { speak(eLine, false); return; }
+    }
     const pool = (LINES[mood] && LINES[mood][action]) || LINES.happy.click;
     const key = mood + ':' + action;
     const choices = pool.length > 1 ? pool.filter((l) => l !== lastLine[key]) : pool;
@@ -1909,7 +2009,7 @@ function renderInterview() {
       </div>
 
       <!-- Arena Stage -->
-      <div class="rounded-2xl border border-sky-800/60 bg-zinc-900/95 p-5 sm:p-6 space-y-5 shadow-2xl">
+      <div class="iv-office rounded-2xl border border-sky-800/60 bg-zinc-900/95 p-5 sm:p-6 space-y-5 shadow-2xl">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div class="flex items-center gap-3">
             <div class="rival-stage" style="width:68px;height:68px"><div class="rival-3d"><img alt="Sir Ledger" class="w-12 h-12" src="data:image/svg+xml,${rivalSvg}" /></div></div>
@@ -1949,11 +2049,242 @@ function renderInterview() {
     </div>`;
 }
 
+// ==================== DROP 4: THE TIME MACHINE ====================
+const TimeMachine = (() => {
+  let era = 'now';
+  const ERA_INTRO = {
+    '1999': 'Hold on, this is loading on 56k dial-up… *screeching modem noises* Welcome, visitor #000042!',
+    '2010': 'Whoa, glossy Web 2.0 gradients and drop shadows! Quick, slap a shiny BETA badge on everything!',
+    '2077': 'NEURAL LINK ESTABLISHED. Hologram Chippy v7.7 online. Place your cyber-chips, choom.',
+    'now': 'Back in 2026! Clean dark felt, zero dial-up lag.',
+  };
+  const ERA_LINES = {
+    '1999': [
+      'Hold on, this is loading on dial-up… don’t pick up the landline!',
+      'Signing my GeoCities guestbook? You are visitor #000042!',
+      'My 8-bit pixels are working overtime on Windows 98!',
+    ],
+    '2010': [
+      'So shiny! These Web 2.0 glossy buttons practically glow.',
+      'Check out that drop shadow—pure 2010 Skee-Ball energy!',
+      'Loading via 3G! Feels like FarmVille with better odds.',
+    ],
+    '2077': [
+      'Hologram projection nominal. Scanning your neural bet vectors…',
+      'Neon Casino 2077: my circuits predict a 99.4% chance of fun.',
+      'Warning: cyber-dice calibrated for zero-gravity orbital tables.',
+    ],
+  };
+  let lastEraLine = '';
+
+  function setEra(next) {
+    era = next;
+    document.body.classList.remove('era-1999', 'era-2010', 'era-2077');
+    if (era !== 'now') document.body.classList.add('era-' + era);
+    document.querySelectorAll('.era-btn').forEach((b) => {
+      const active = b.dataset.era === era;
+      b.className = active
+        ? 'era-btn px-2 py-1 rounded bg-red-600 text-white'
+        : 'era-btn px-2 py-1 rounded text-zinc-400 hover:text-white';
+    });
+    AudioFX.chip();
+    if (window.Mascot) window.Mascot.setMood('happy', ERA_INTRO[era]);
+  }
+
+  function pickEraLine() {
+    const pool = ERA_LINES[era] || [];
+    if (!pool.length) return null;
+    const choices = pool.filter((l) => l !== lastEraLine);
+    lastEraLine = choices[Math.floor(Math.random() * choices.length)] || pool[0];
+    return lastEraLine;
+  }
+
+  function init() {
+    document.querySelectorAll('.era-btn').forEach((b) =>
+      b.addEventListener('click', () => setEra(b.dataset.era))
+    );
+  }
+
+  return { init, setEra, getEra: () => era, pickEraLine };
+})();
+window.TimeMachine = TimeMachine;
+
+// ==================== DROP 5: THE FEEDBACK LEDGER ====================
+const RAW_FEEDBACK = [
+  'III;1796235900;aHR0cHM6Ly9waWNzdW0ucGhvdG9zL3NlZWQvc25zLW93bC8xMjA=;Used it at 2 AM. It judged me silently. Still useful.',
+  'IV;1795870800;aHR0cHM6Ly9waWNzdW0ucGhvdG9zL3NlZWQvc25zLW1vbS8xMjA=;My mom found this site. Now she uses it more than me.',
+  'V;1796262600;aHR0cHM6Ly9waWNzdW0ucGhvdG9zL3NlZWQvc25zLWJvc3MvMTIw;Found what I needed faster than my excuses.',
+  'II;1795967100;aHR0cHM6Ly9waWNzdW0ucGhvdG9zL3NlZWQvc25zLXNwaW4vMTIw;.won sdneirf tseb era I dna rennips gnidaol ehT',
+  'V;1796112600;aHR0cHM6Ly9waWNzdW0ucGhvdG9zL3NlZWQvc25zLWVuZW15LzEyMA==;Recommended it to my enemies. Now they\'re productive.',
+];
+
+function parseFeedback(line) {
+  try {
+    const parts = line.split(';');
+    if (parts.length < 4) return null;
+    const romanMap = { I: 1, II: 2, III: 3, IV: 4, V: 5 };
+    const rating = romanMap[parts[0].trim()];
+    const ts = Number(parts[1].trim());
+    if (!rating || !Number.isFinite(ts)) return null;
+    const rawB64 = parts[2].trim();
+    const padded = rawB64 + '='.repeat((4 - (rawB64.length % 4)) % 4);
+    const photo = atob(padded);
+    let comment = parts.slice(3).join(';').trim();
+    if (comment.startsWith('.') && !comment.endsWith('.')) {
+      comment = [...comment].reverse().join('');
+    }
+    const formatted = new Intl.DateTimeFormat('en-IN', {
+      timeZone: 'Asia/Kolkata',
+      day: '2-digit',
+      month: 'short',
+      year: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: true,
+    }).format(new Date(ts * 1000)).replace(/\b(am|pm)\b/gi, (m) => m.toUpperCase()) + ' IST';
+    return { rating, ts, date: formatted, photo, comment };
+  } catch (_) {
+    return null;
+  }
+}
+
+function getFeedbackMood(avg) {
+  if (avg >= 4) return { label: 'HAPPY', cls: 'fb-mood-happy', color: 'text-emerald-400 border-emerald-500 bg-emerald-950/60', emoji: '😄', ring: '#10B981' };
+  if (avg >= 3) return { label: 'NEUTRAL', cls: 'fb-mood-neutral', color: 'text-amber-300 border-amber-500 bg-amber-950/60', emoji: '😐', ring: '#F59E0B' };
+  return { label: 'SAD', cls: 'fb-mood-sad', color: 'text-red-400 border-red-500 bg-red-950/60', emoji: '😢', ring: '#EF4444' };
+}
+
+function getCardReaction(item) {
+  const lower = item.comment.toLowerCase();
+  if (lower.includes('2 am')) return 'I judged nobody. Promise.';
+  if (lower.includes('enemies')) return 'Enemies are productive now. Mission complete.';
+  const map = {
+    5: 'Absolutely glowing! Thank you!',
+    4: 'Nice! Almost perfect.',
+    3: "Fair enough. I'll take it.",
+    2: "Ouch. I'll fix that spinner.",
+    1: "I'm sorry. I'll do better.",
+  };
+  return map[item.rating] || 'Thanks for playing!';
+}
+
+function starSvg(filled) {
+  return `<svg class="w-4 h-4 ${filled ? 'text-amber-400 fill-amber-400' : 'text-zinc-600'}" viewBox="0 0 24 24" fill="${filled ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`;
+}
+
+const FeedbackLedger = (() => {
+  function getDecoded() {
+    return RAW_FEEDBACK.map(parseFeedback).filter(Boolean).sort((a, b) => b.ts - a.ts);
+  }
+  function bindEvents() {
+    const bar = document.getElementById('fb-avg-bar');
+    if (bar) setTimeout(() => { bar.style.width = bar.dataset.targetWidth; }, 60);
+
+    document.querySelectorAll('.fb-card').forEach((card) => {
+      const trigger = () => {
+        const reaction = card.dataset.reaction;
+        const bubble = document.getElementById('fb-mascot-speech');
+        const avatar = document.getElementById('fb-mascot-avatar');
+        if (bubble) bubble.textContent = reaction;
+        if (avatar) {
+          avatar.classList.remove('fb-jump');
+          void avatar.offsetWidth;
+          avatar.classList.add('fb-jump');
+        }
+      };
+      card.addEventListener('mouseenter', trigger);
+      card.addEventListener('click', trigger);
+    });
+  }
+  return { getDecoded, bindEvents };
+})();
+window.FeedbackLedger = FeedbackLedger;
+
+function renderFeedback() {
+  const items = FeedbackLedger.getDecoded();
+  const avg = items.length ? items.reduce((s, x) => s + x.rating, 0) / items.length : 0;
+  const pct = ((avg / 5) * 100).toFixed(1);
+  const mood = getFeedbackMood(avg);
+
+  return `
+    <div class="max-w-4xl mx-auto space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <p class="text-xs font-black uppercase tracking-widest text-emerald-400">Runtime Decoded Ledger</p>
+          <h1 class="text-3xl font-black">💬 The Feedback Ledger</h1>
+        </div>
+        <span class="text-xs font-bold px-3 py-1 rounded-full border border-amber-500/50 bg-amber-950/40 text-amber-300">${items.length} Verified Reviews</span>
+      </div>
+
+      <!-- Rating Summary + Large Mascot -->
+      <div class="grid md:grid-cols-3 gap-4 rounded-2xl border border-zinc-800 bg-[#0B0E11] p-6 shadow-xl">
+        <div class="md:col-span-2 space-y-4">
+          <div class="flex items-end gap-3">
+            <span class="text-5xl font-black text-amber-400">${avg.toFixed(1)}</span>
+            <span class="text-xl font-bold text-zinc-400 pb-1">/ 5</span>
+            <span class="text-xs text-zinc-400 pb-2">(${items.length} reviews)</span>
+          </div>
+          <!-- Partial-fill stars via CSS width clip -->
+          <div class="relative inline-flex" aria-label="Average rating ${avg.toFixed(1)} out of 5 stars">
+            <div class="flex gap-1">${[1,2,3,4,5].map(() => starSvg(false)).join('')}</div>
+            <div class="flex gap-1 overflow-hidden absolute top-0 left-0" style="width:${pct}%">${[1,2,3,4,5].map(() => starSvg(true)).join('')}</div>
+          </div>
+          <div class="space-y-1.5">
+            <div class="flex justify-between text-xs font-bold text-zinc-400">
+              <span>Overall Sentiment Bar</span>
+              <span class="text-emerald-400">${pct}%</span>
+            </div>
+            <div class="h-3.5 w-full rounded-full bg-zinc-900 border border-zinc-800 overflow-hidden">
+              <div id="fb-avg-bar" data-target-width="${pct}%" class="h-full rounded-full bg-gradient-to-r from-emerald-500 to-amber-400 transition-all duration-700" style="width:0%"></div>
+            </div>
+          </div>
+        </div>
+        <div class="flex flex-col items-center justify-center gap-2 rounded-xl border border-zinc-800 bg-zinc-950/90 p-4 text-center">
+          <div id="fb-mascot-avatar" class="w-20 h-20 rounded-full flex items-center justify-center text-4xl border-4 shadow-lg ${mood.cls}" style="border-color:${mood.ring}; background:radial-gradient(circle at 30% 30%, #27272a, #09090b);">
+            ${mood.emoji}
+          </div>
+          <span class="text-xs font-black uppercase px-2.5 py-0.5 rounded-full border ${mood.color}">Chippy Mood: ${mood.label}</span>
+          <p id="fb-mascot-speech" class="text-xs font-bold text-[#f5f0e1] bg-zinc-900 border border-zinc-700 rounded-lg px-3 py-1.5 w-full">
+            Hover or click any review to hear my take!
+          </p>
+        </div>
+      </div>
+
+      <!-- Sorted Feedback Cards (Newest First) -->
+      <div class="space-y-3">
+        ${items.map((item, i) => {
+          const reaction = getCardReaction(item);
+          const initial = (item.comment.match(/[A-Za-z]/) || ['U'])[0].toUpperCase();
+          return `
+            <article class="fb-card rounded-2xl border border-zinc-800 hover:border-emerald-500/70 bg-[#0B0E11] p-5 flex flex-col sm:flex-row gap-4 justify-between" style="animation-delay:${i * 80}ms" data-reaction="${reaction.replace(/"/g, '&quot;')}">
+              <div class="flex items-start gap-4">
+                <div class="relative w-12 h-12 shrink-0">
+                  <img src="${item.photo}" alt="Reviewer avatar ${i + 1}" class="w-12 h-12 rounded-full object-cover border-2 border-amber-500" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+                  <div style="display:none" class="w-12 h-12 rounded-full bg-amber-500 text-black font-black text-lg items-center justify-center">${initial}</div>
+                </div>
+                <div class="space-y-1.5">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <div class="flex items-center gap-0.5" aria-label="${item.rating} out of 5 stars">${[1,2,3,4,5].map((n) => starSvg(n <= item.rating)).join('')}</div>
+                    <span class="text-xs font-mono text-zinc-400">${item.date}</span>
+                  </div>
+                  <p class="text-sm sm:text-base font-semibold text-[#f5f0e1]">${item.comment}</p>
+                  <div class="inline-flex items-center gap-1.5 rounded-full bg-zinc-900 border border-zinc-700 px-3 py-1 text-xs font-bold text-amber-300">
+                    <span>🪙</span><span>${reaction}</span>
+                  </div>
+                </div>
+              </div>
+            </article>`;
+        }).join('')}
+      </div>
+    </div>`;
+}
+
 // Initial boot
 if (CasinoService.getCurrentPlayer()) State.view = 'games';
 render();
 Mascot.init();
 Interview.syncRewardBadges();
+TimeMachine.init();
 </script>
 </body>
 </html>
